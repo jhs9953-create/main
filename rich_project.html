@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>부자 프로젝트 - 중학생부터 30세 1억 모으기 시뮬레이터</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Pretendard / Noto Sans KR) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js Annotation Plugin (1억 목표선 표시용) -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        gold: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        },
+                        neon: {
+                            blue: '#38bdf8',
+                            emerald: '#34d399',
+                            purple: '#c084fc',
+                            rose: '#fb7185'
+                        }
+                    },
+                    boxShadow: {
+                        'neon-blue': '0 0 15px rgba(56, 189, 248, 0.25)',
+                        'neon-gold': '0 0 15px rgba(250, 204, 21, 0.25)',
+                        'neon-emerald': '0 0 15px rgba(52, 211, 153, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b1120;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(250, 204, 21, 0.07) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        /* 커스텀 슬라이더 */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #1e293b;
+            height: 6px;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #38bdf8;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        /* 토글 스위치 애니메이션 */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #fb7185;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #e11d48;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- 상단 헤더 (네비게이션 & RPG 타이틀) -->
+    <header class="sticky top-0 z-40 glass-card border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-amber-400 flex items-center justify-center shadow-neon-blue">
+                    <i class="fa-solid fa-crown text-slate-950 text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black tracking-tight bg-gradient-to-r from-sky-400 via-white to-amber-300 bg-clip-text text-transparent">
+                        부자 프로젝트
+                    </h1>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">13세 중1부터 30세 1억 모으기 RPG 시뮬레이터</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="btnOpenTaxModal" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-sky-300 flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <span>세금·4대보험 알기</span>
+                </button>
+                <button id="btnReset" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-slate-800/80 hover:bg-rose-900/50 border border-slate-700 hover:border-rose-500/50 text-xs sm:text-sm font-medium text-slate-300 hover:text-rose-200 flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span class="hidden sm:inline">기본값 복원</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        
+        <!-- RPG 상태 배너 -->
+        <section id="rpgBanner" class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-l-4 border-l-amber-400 shadow-neon-gold">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-center text-2xl sm:text-3xl shrink-0" id="rpgEmoji">
+                    🚀
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span class="px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30" id="rpgRankBadge">
+                            RANK S · 예비 영앤리치
+                        </span>
+                        <span class="text-xs text-slate-400" id="missionStatusText">미션: 30세 전 1억 모으기</span>
+                    </div>
+                    <h2 class="text-sm sm:text-base font-bold text-white" id="rpgMessage">
+                        계산을 시작하는 중...
+                    </h2>
+                </div>
+            </div>
+            <!-- 1억 달성 진행률 게이지 (30세 기준) -->
+            <div class="w-full md:w-72 shrink-0">
+                <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-slate-400">30세 1억 달성 게이지</span>
+                    <span class="font-bold text-amber-300" id="goalPercentText">0%</span>
+                </div>
+                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+                    <div id="goalProgressBar" class="h-full bg-gradient-to-r from-sky-500 via-emerald-400 to-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 전체 2단 레이아웃: 좌측 컨트롤 패널 / 우측 KPI + 차트 + 테이블 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- 좌측 컨트롤 패널 (4컬럼) -->
+            <aside class="lg:col-span-4 space-y-5">
+                
+                <!-- 1. 이자율 및 계산 방식 설정 -->
+                <div class="glass-card rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-base flex items-center gap-2 text-sky-300">
+                            <i class="fa-solid fa-percent"></i>
+                            예·적금 이자율 &amp; 공제 설정
+                        </h3>
+                        <!-- 단리 / 복리 토글 -->
+                        <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-700 text-[11px] font-bold">
+                            <button type="button" id="btnCompound" class="px-2.5 py-1 rounded-md bg-sky-500 text-slate-950 transition">복리</button>
+                            <button type="button" id="btnSimple" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">단리</button>
+                        </div>
+                    </div>
+
+                    <!-- 연 이자율 -->
+                    <div>
+                        <div class="flex justify-between items-center text-sm mb-1.5">
+                            <label for="interestRate" class="text-slate-300 font-medium">연 평균 이자율 (%)</label>
+                            <div class="flex items-center gap-1">
+                                <input type="number" id="interestRateInput" value="4.0" min="0" max="15" step="0.1" class="w-16 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-right text-sky-300 font-bold text-sm focus:outline-none focus:border-sky-400">
+                                <span class="text-slate-400 text-xs">%</span>
+                            </div>
+                        </div>
+                        <input type="range" id="interestRate" min="0" max="12" step="0.1" value="4.0" class="w-full">
+                        <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                            <span>0% (현금보관)</span>
+                            <span>4% (일반 예·적금)</span>
+                            <span>8~12% (투자)</span>
+                        </div>
+                    </div>
+
+                    <!-- 세금/4대보험 공제율 -->
+                    <div class="pt-2 border-t border-slate-800/80">
+                        <div class="flex justify-between items-center text-sm mb-1.5">
+                            <label for="taxRate" class="text-slate-300 font-medium flex items-center gap-1">
+                                세금·4대보험 공제율
+                                <span class="text-[10px] text-slate-500">(기본 12%)</span>
+                            </label>
+                            <span class="text-amber-300 font-bold text-sm"><span id="taxRateVal">12</span>%</span>
+                        </div>
+                        <input type="range" id="taxRate" min="0" max="25" step="0.5" value="12" class="w-full">
+                        <p class="text-[11px] text-slate-400 mt-1.5">
+                            <i class="fa-solid fa-circle-info text-sky-400 mr-1"></i>
+                            월급 250만원 기준 약 30만원(12%) 공제 (PDF 기준)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2. 장애물(유혹 이벤트) 토글 스위치 -->
+                <div class="glass-card rounded-2xl p-5 space-y-3 border-rose-500/20">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="font-bold text-base flex items-center gap-2 text-rose-400">
+                            <i class="fa-solid fa-skull-crossbones"></i>
+                            장애물 (유혹 이벤트)
+                        </h3>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 font-bold">ON/OFF 체험</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">스위치를 켜서 불필요한 소비가 내 30세 자산을 얼마나 깎아먹는지 확인해 보세요!</p>
+
+                    <!-- 자차 구입 -->
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-rose-500/40 transition">
+                        <div>
+                            <div class="text-sm font-bold text-slate-200 flex items-center gap-1.5">
+                                <span>🚗 자차 구입 (23세)</span>
+                            </div>
+                            <div class="text-xs text-rose-400 font-medium">일시금 -3,000만원</div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="obsCar" class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-rose-500"></div>
+                        </label>
+                    </div>
+
+                    <!-- 자동차 보험료 -->
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-rose-500/40 transition">
+                        <div>
+                            <div class="text-sm font-bold text-slate-200 flex items-center gap-1.5">
+                                <span>🛡️ 자동차 보험료 (23세~)</span>
+                            </div>
+                            <div class="text-xs text-rose-400 font-medium">매년 -200만원</div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="obsInsurance" class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-rose-500"></div>
+                        </label>
+                    </div>
+
+                    <!-- 통신료/구독료 -->
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-rose-500/40 transition">
+                        <div>
+                            <div class="text-sm font-bold text-slate-200 flex items-center gap-1.5">
+                                <span>📱 과한 통신료/구독료 (23세~)</span>
+                            </div>
+                            <div class="text-xs text-rose-400 font-medium">매년 -100만원</div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="obsPhone" class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-rose-500"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 3. 핵심 부스터: 학생 시절 & 군대 저축 수정 -->
+                <div class="glass-card rounded-2xl p-5 space-y-4">
+                    <h3 class="font-bold text-base flex items-center gap-2 text-emerald-400">
+                        <i class="fa-solid fa-bolt"></i>
+                        학생 시절 &amp; 군대 부스터
+                    </h3>
+
+                    <!-- 군대 장병내일준비적금 -->
+                    <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label for="militarySave" class="text-xs font-bold text-emerald-300">🪖 군대(20~22세) 총 저축액</label>
+                            <span class="text-[10px] text-emerald-400/80">핵심 부스터!</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="number" id="militarySave" value="2000" min="0" max="5000" step="100" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-emerald-500/40 text-right text-emerald-300 font-bold text-sm focus:outline-none focus:border-emerald-400">
+                            <span class="text-xs text-slate-300 shrink-0">만원</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-1">장병내일준비적금 + 군 적금 만기 수령액 기준</p>
+                    </div>
+
+                    <!-- 학창시절/대학 저축 배율 -->
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1">
+                            <label for="studentScale" class="text-slate-300 font-medium">학창시절/대학 용돈 저축액 조절</label>
+                            <span class="text-sky-300 font-bold"><span id="studentScaleVal">100</span>%</span>
+                        </div>
+                        <input type="range" id="studentScale" min="0" max="300" step="10" value="100" class="w-full">
+                        <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                            <span>0% (안 모음)</span>
+                            <span>100% (기본 PDF)</span>
+                            <span>300% (알바 풀가동)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. 직장인 구간별 연봉 & 저축률 설정 -->
+                <div class="glass-card rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-base flex items-center gap-2 text-amber-300">
+                            <i class="fa-solid fa-briefcase"></i>
+                            직장인 연봉 &amp; 저축률 설정
+                        </h3>
+                    </div>
+                    <p class="text-[11px] text-slate-400">이상적인 저축비율 = <span class="text-amber-300 font-bold">100 - 나이대</span> (20대 80%, 30대 70%, 40대 60%)</p>
+
+                    <div id="salaryInputsContainer" class="space-y-2.5 pt-1">
+                        <!-- JS로 동적 생성됨 -->
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- 우측 대시보드 영역 (8컬럼) -->
+            <section class="lg:col-span-8 space-y-6">
+                
+                <!-- 4대 핵심 KPI 카드 -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                    <!-- 30세 예상 자산 -->
+                    <div class="glass-card rounded-2xl p-4 border-t-2 border-t-sky-400 shadow-neon-blue">
+                        <div class="text-[11px] sm:text-xs text-slate-400 font-medium mb-1">30세 예상 누적 자산</div>
+                        <div class="text-base sm:text-xl font-black text-white tracking-tight" id="kpiAge30">-</div>
+                        <div class="text-[11px] text-sky-400 mt-1 font-medium" id="kpiAge30Diff">목표 1억 기준</div>
+                    </div>
+
+                    <!-- 1억 달성 예상 나이 -->
+                    <div class="glass-card rounded-2xl p-4 border-t-2 border-t-amber-400 shadow-neon-gold">
+                        <div class="text-[11px] sm:text-xs text-slate-400 font-medium mb-1">1억 달성 예상 나이</div>
+                        <div class="text-base sm:text-xl font-black text-amber-300 tracking-tight" id="kpiGoalAge">-</div>
+                        <div class="text-[11px] text-amber-200/80 mt-1 font-medium" id="kpiGoalBadge">목표 추적 중</div>
+                    </div>
+
+                    <!-- 50세 예상 자산 -->
+                    <div class="glass-card rounded-2xl p-4 border-t-2 border-t-purple-400">
+                        <div class="text-[11px] sm:text-xs text-slate-400 font-medium mb-1">50세 예상 누적 자산</div>
+                        <div class="text-base sm:text-xl font-black text-purple-300 tracking-tight" id="kpiAge50">-</div>
+                        <div class="text-[11px] text-slate-400 mt-1 font-medium">장기 복리 시뮬레이션</div>
+                    </div>
+
+                    <!-- 총 이자 수익 (50세 기준 또는 30세 기준 전환) -->
+                    <div class="glass-card rounded-2xl p-4 border-t-2 border-t-emerald-400 shadow-neon-emerald">
+                        <div class="text-[11px] sm:text-xs text-slate-400 font-medium mb-1" id="kpiInterestLabel">30세 총 이자 수익</div>
+                        <div class="text-base sm:text-xl font-black text-emerald-400 tracking-tight" id="kpiTotalInterest">-</div>
+                        <div class="text-[11px] text-emerald-300/80 mt-1 font-medium" id="kpiInterestType">복리의 마법 ✨</div>
+                    </div>
+                </div>
+
+                <!-- 인터랙티브 차트 영역 -->
+                <div class="glass-card rounded-2xl p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                                <i class="fa-solid fa-chart-area text-sky-400"></i>
+                                자산 성장 그래프
+                            </h3>
+                            <p class="text-xs text-slate-400">누적 원금 vs 이자가 포함된 누적 총자산 비교</p>
+                        </div>
+                        <!-- 차트 기간 전환 탭 -->
+                        <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-700 self-start sm:self-auto">
+                            <button type="button" id="tab30" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition">13세 ~ 30세</button>
+                            <button type="button" id="tab50" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">13세 ~ 50세</button>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-64 sm:h-80">
+                        <canvas id="assetChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 연도별 상세 타임라인 테이블 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <div class="p-4 sm:p-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-amber-400"></i>
+                                연도별 부자 프로젝트 타임라인
+                            </h3>
+                            <p class="text-xs text-slate-400">1억 원을 돌파하는 해는 <span class="text-amber-300 font-bold">황금색 하이라이트</span>로 표시됩니다.</p>
+                        </div>
+                        <span class="text-xs text-slate-400" id="tableRangeLabel">표시 범위: 13세 ~ 30세</span>
+                    </div>
+                    <div class="overflow-x-auto max-h-[520px] overflow-y-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead class="sticky top-0 bg-slate-900/95 backdrop-blur text-slate-300 border-b border-slate-700 z-10">
+                                <tr>
+                                    <th class="py-3 px-3 sm:px-4 font-bold whitespace-nowrap">나이 / 구분</th>
+                                    <th class="py-3 px-3 font-bold text-right whitespace-nowrap">연간 저축</th>
+                                    <th class="py-3 px-3 font-bold text-right whitespace-nowrap text-rose-400">장애물 지출</th>
+                                    <th class="py-3 px-3 font-bold text-right whitespace-nowrap text-emerald-400">연간 이자</th>
+                                    <th class="py-3 px-3 font-bold text-right whitespace-nowrap">누적 원금</th>
+                                    <th class="py-3 px-3 sm:px-4 font-bold text-right whitespace-nowrap text-sky-300">누적 총자산</th>
+                                    <th class="py-3 px-3 sm:px-4 font-bold whitespace-nowrap">비고 / 이벤트</th>
+                                </tr>
+                            </thead>
+                            <tbody id="timelineBody" class="divide-y divide-slate-800/70">
+                                <!-- JS로 동적 생성 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- 세금 / 4대 보험 알기 모달 -->
+    <div id="taxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="glass-card rounded-2xl max-w-lg w-full p-5 sm:p-6 border border-slate-700 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-file-invoice-dollar text-sky-400"></i>
+                    중학생도 알기 쉬운 세금 &amp; 4대보험
+                </h3>
+                <button id="btnCloseTaxModal" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="bg-sky-500/10 border border-sky-500/30 rounded-xl p-3.5 text-sm">
+                <div class="font-bold text-sky-300 mb-1">💡 예시: 연봉 3,000만원 (세전 월급 250만원)</div>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    회사에서 250만원을 줘도 통장에 그대로 들어오지 않아요! 국가와 사회를 위해 아래 항목으로 <span class="text-amber-300 font-bold">약 30만원(12%)</span>이 자동으로 빠진 뒤 <span class="text-emerald-300 font-bold">세후 약 220만원</span>을 받게 됩니다.
+                </p>
+            </div>
+
+            <div class="space-y-2 text-xs sm:text-sm">
+                <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+                    <div>
+                        <span class="font-bold text-white">1. 소득세</span>
+                        <span class="text-slate-400 text-xs block">나라에 내는 세금</span>
+                    </div>
+                    <span class="font-bold text-rose-300">월 5만 ~ 7만원</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+                    <div>
+                        <span class="font-bold text-white">2. 주민세 (지방소득세)</span>
+                        <span class="text-slate-400 text-xs block">소득세의 10%</span>
+                    </div>
+                    <span class="font-bold text-rose-300">월 5천 ~ 7천원</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+                    <div>
+                        <span class="font-bold text-white">3. 국민연금</span>
+                        <span class="text-slate-400 text-xs block">월급의 4.5% (회사와 반반 부담, 노후 대비)</span>
+                    </div>
+                    <span class="font-bold text-rose-300">약 11만원</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+                    <div>
+                        <span class="font-bold text-white">4. 건강보험</span>
+                        <span class="text-slate-400 text-xs block">월급의 3.495% (병원비 지원)</span>
+                    </div>
+                    <span class="font-bold text-rose-300">약 8만 7천원</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+                    <div>
+                        <span class="font-bold text-white">5. 장기요양보험</span>
+                        <span class="text-slate-400 text-xs block">건강보험료의 12.27% 수준</span>
+                    </div>
+                    <span class="font-bold text-rose-300">약 1만원</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+                    <div>
+                        <span class="font-bold text-white">6. 고용보험</span>
+                        <span class="text-slate-400 text-xs block">월급의 약 0.8% (실직 시 실업급여)</span>
+                    </div>
+                    <span class="font-bold text-rose-300">약 2만원 미만</span>
+                </div>
+            </div>
+
+            <div class="pt-2 text-right">
+                <button id="btnCloseTaxModalBottom" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition">
+                    이해했어요!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 푸터 -->
+    <footer class="mt-10 border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+        <p>부자 프로젝트 시뮬레이터 · 중학생을 위한 경제 금융 교육용 대시보드 (첨부 PDF 기본 로드맵 기반)</p>
+    </footer>
+
+    <script>
+        // --- 1. 기본 설정 데이터 (PDF 기반) ---
+        const DEFAULT_SALARY_BRACKETS = [
+            { id: 'b26', label: '26~30세', startAge: 26, endAge: 30, salary: 3000, saveRate: 68, note: '취업 초기 (세후 월 220만)' },
+            { id: 'b31', label: '31~35세', startAge: 31, endAge: 35, salary: 3500, saveRate: 68, note: '연봉 인상 (세후 월 250만)' },
+            { id: 'b36', label: '36~40세', startAge: 36, endAge: 40, salary: 4000, saveRate: 68, note: '연봉 인상 (세후 월 290만)' },
+            { id: 'b41', label: '41~45세', startAge: 41, endAge: 45, salary: 4500, saveRate: 60, note: '연봉 인상 (세후 월 330만)' },
+            { id: 'b46', label: '46~50세', startAge: 46, endAge: 50, salary: 5000, saveRate: 68, note: '연봉 인상 (세후 월 370만)' },
+        ];
+
+        // PDF 기준 학창 시절/대학 저축 기본값 (만원)
+        const BASE_STUDENT_ROADMAP = [
+            { age: 13, stage: '중1', save: 30, note: '용돈·명절 저축 시작!' },
+            { age: 14, stage: '중2', save: 30, note: '꾸준한 습관 만들기' },
+            { age: 15, stage: '중3', save: 40, note: '명절, 용돈 저축 (누적 100만 목표)' },
+            { age: 16, stage: '고1', save: 60, note: '한 달 5만원 저축' },
+            { age: 17, stage: '고2', save: 60, note: '한 달 5만원 저축' },
+            { age: 18, stage: '고3', save: 80, note: '수능 후 용돈/알바' },
+            { age: 19, stage: '대1', save: 100, note: '대학생활 시작' },
+            { age: 20, stage: '대2', save: 100, note: '군 입대 전 저축' },
+            { age: 22, stage: '군대(20~22)', save: 2000, isMilitary: true, note: '🔥 핵심 부스터! 장병내일준비적금' },
+            { age: 23, stage: '휴학', save: 300, note: '복학 준비/아르바이트' },
+            { age: 24, stage: '대3', save: 100, note: '전공 공부 & 저축' },
+            { age: 25, stage: '대4', save: 100, note: '취업 준비' },
+        ];
+
+        // 상태 변수
+        let state = {
+            interestRate: 4.0,
+            isCompound: true,
+            taxRate: 12,
+            militarySave: 2000,
+            studentScale: 100, // %
+            obstacles: {
+                car: false,
+                insurance: false,
+                phone: false
+            },
+            brackets: JSON.parse(JSON.stringify(DEFAULT_SALARY_BRACKETS)),
+            viewMaxAge: 30 // 30 or 50
+        };
+
+        let assetChart = null;
+
+        // --- 2. 숫자 포맷팅 유틸 (만원 -> 억/만원 자동 변환) ---
+        function formatKoreanMoney(manwon) {
+            const isNeg = manwon < 0;
+            const abs = Math.round(Math.abs(manwon));
+            const eok = Math.floor(abs / 10000);
+            const rest = abs % 10000;
+            let result = '';
+            if (eok > 0) {
+                result += `${eok.toLocaleString()}억`;
+                if (rest > 0) result += ` ${rest.toLocaleString()}만원`;
+                else result += '원';
+            } else {
+                result = `${rest.toLocaleString()}만원`;
+            }
+            return isNeg ? `-${result}` : result;
+        }
+
+        function formatShortMoney(manwon) {
+            const abs = Math.abs(manwon);
+            const sign = manwon < 0 ? '-' : '';
+            if (abs >= 10000) {
+                return `${sign}${(abs / 10000).toFixed(1)}억`;
+            }
+            return `${sign}${Math.round(abs).toLocaleString()}만`;
+        }
+
+        // --- 3. 연봉 구간 입력 UI 렌더링 ---
+        function renderSalaryInputs() {
+            const container = document.getElementById('salaryInputsContainer');
+            container.innerHTML = '';
+
+            state.brackets.forEach((b, idx) => {
+                const netAnnual = b.salary * (1 - state.taxRate / 100);
+                const annualSave = Math.round(netAnnual * (b.saveRate / 100));
+
+                const card = document.createElement('div');
+                card.className = 'p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2';
+                card.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-amber-300">${b.label}</span>
+                        <span class="text-[11px] text-emerald-400 font-bold">연 저축 약 ${annualSave.toLocaleString()}만원</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-0.5">세전 연봉 (만원)</label>
+                            <input type="number" data-idx="${idx}" data-field="salary" value="${b.salary}" min="1000" max="20000" step="100"
+                                class="salary-input w-full px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-right text-white text-xs font-bold focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-0.5">저축 비율 (%)</label>
+                            <input type="number" data-idx="${idx}" data-field="saveRate" value="${b.saveRate}" min="0" max="100" step="1"
+                                class="salary-input w-full px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-right text-sky-300 text-xs font-bold focus:outline-none focus:border-sky-400">
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // 이벤트 바인딩
+            container.querySelectorAll('.salary-input').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const idx = Number(e.target.dataset.idx);
+                    const field = e.target.dataset.field;
+                    let val = Number(e.target.value);
+                    if (isNaN(val) || val < 0) val = 0;
+                    if (field === 'saveRate' && val > 100) val = 100;
+                    state.brackets[idx][field] = val;
+                    calculateAndRender();
+                    // 현재 입력된 연 저축액 라벨만 즉시 갱신
+                    const parent = e.target.closest('.p-3');
+                    const b = state.brackets[idx];
+                    const netAnnual = b.salary * (1 - state.taxRate / 100);
+                    const annualSave = Math.round(netAnnual * (b.saveRate / 100));
+                    parent.querySelector('.text-emerald-400').textContent = `연 저축 약 ${annualSave.toLocaleString()}만원`;
+                });
+            });
+        }
+
+        // --- 4. 핵심 시뮬레이션 계산 ---
+        function runSimulation() {
+            const rows = [];
+            let cumPrincipal = 0; // 누적 원금 (저축 - 장애물)
+            let cumTotal = 0;     // 누적 총자산 (원금 + 이자)
+            let goalAge = null;
+            const rate = state.interestRate / 100;
+
+            // 학창시절 ~ 25세
+            BASE_STUDENT_ROADMAP.forEach(item => {
+                let annualSave = item.isMilitary
+                    ? state.militarySave
+                    : Math.round(item.save * (state.studentScale / 100));
+
+                let obstacleCost = 0;
+                const notes = [item.note];
+
+                if (item.age === 23) {
+                    if (state.obstacles.car) {
+                        obstacleCost += 3000;
+                        notes.push('🚗 자차 구입(-3,000만)');
+                    }
+                    if (state.obstacles.insurance) {
+                        obstacleCost += 200;
+                        notes.push('🛡️ 보험료(-200만)');
+                    }
+                    if (state.obstacles.phone) {
+                        obstacleCost += 100;
+                        notes.push('📱 통신/구독(-100만)');
+                    }
+                } else if (item.age > 23) {
+                    if (state.obstacles.insurance) obstacleCost += 200;
+                    if (state.obstacles.phone) obstacleCost += 100;
+                }
+
+                const netSave = annualSave - obstacleCost;
+                const interestBase = state.isCompound ? Math.max(0, cumTotal + netSave * 0.5) : Math.max(0, cumPrincipal + netSave * 0.5);
+                const interest = interestBase * rate;
+
+                cumPrincipal += netSave;
+                cumTotal += netSave + interest;
+
+                let isGoalYear = false;
+                if (goalAge === null && cumTotal >= 10000) {
+                    goalAge = item.age;
+                    isGoalYear = true;
+                    notes.unshift('🎉 1억 돌파!');
+                }
+
+                rows.push({
+                    age: item.age,
+                    stage: item.stage,
+                    annualSave,
+                    obstacleCost,
+                    interest,
+                    cumPrincipal,
+                    cumTotal,
+                    note: notes.join(' · '),
+                    isGoalYear
+                });
+            });
+
+            // 직장인 26세 ~ 50세
+            for (let age = 26; age <= 50; age++) {
+                const bracket = state.brackets.find(b => age >= b.startAge && age <= b.endAge);
+                const netAnnual = bracket.salary * (1 - state.taxRate / 100);
+                const annualSave = Math.round(netAnnual * (bracket.saveRate / 100));
+
+                let obstacleCost = 0;
+                if (state.obstacles.insurance) obstacleCost += 200;
+                if (state.obstacles.phone) obstacleCost += 100;
+
+                const netSave = annualSave - obstacleCost;
+                const interestBase = state.isCompound ? Math.max(0, cumTotal + netSave * 0.5) : Math.max(0, cumPrincipal + netSave * 0.5);
+                const interest = interestBase * rate;
+
+                cumPrincipal += netSave;
+                cumTotal += netSave + interest;
+
+                const notes = [];
+                if (age === 26) notes.push(`취업 (세전 ${bracket.salary.toLocaleString()}만)`);
+                if (age === 31 || age === 36 || age === 41 || age === 46) notes.push(`연봉 인상 (${bracket.salary.toLocaleString()}만)`);
+                if (age === 30) notes.push('💍 결혼/아파트 매매 도전!');
+
+                let isGoalYear = false;
+                if (goalAge === null && cumTotal >= 10000) {
+                    goalAge = age;
+                    isGoalYear = true;
+                    notes.unshift('🎉 1억 돌파!');
+                }
+
+                rows.push({
+                    age,
+                    stage: `직장인(${age - 25}년차)`,
+                    annualSave,
+                    obstacleCost,
+                    interest,
+                    cumPrincipal,
+                    cumTotal,
+                    note: notes.join(' · ') || '-',
+                    isGoalYear
+                });
+            }
+
+            return { rows, goalAge };
+        }
+
+        // --- 5. 화면 업데이트 (KPI, RPG 배너, 차트, 테이블) ---
+        function calculateAndRender() {
+            const { rows, goalAge } = runSimulation();
+            const row30 = rows.find(r => r.age === 30);
+            const row50 = rows.find(r => r.age === 50);
+
+            const val30 = row30 ? row30.cumTotal : 0;
+            const val50 = row50 ? row50.cumTotal : 0;
+            const int30 = row30 ? (row30.cumTotal - row30.cumPrincipal) : 0;
+            const int50 = row50 ? (row50.cumTotal - row50.cumPrincipal) : 0;
+
+            // KPI 업데이트
+            document.getElementById('kpiAge30').textContent = formatKoreanMoney(val30);
+            const diff30 = val30 - 10000;
+            const diffEl = document.getElementById('kpiAge30Diff');
+            if (diff30 >= 0) {
+                diffEl.textContent = `목표보다 +${formatShortMoney(diff30)} 초과!`;
+                diffEl.className = 'text-[11px] text-emerald-400 mt-1 font-bold';
+            } else {
+                diffEl.textContent = `목표까지 ${formatShortMoney(Math.abs(diff30))} 부족`;
+                diffEl.className = 'text-[11px] text-rose-400 mt-1 font-bold';
+            }
+
+            const goalAgeEl = document.getElementById('kpiGoalAge');
+            const goalBadgeEl = document.getElementById('kpiGoalBadge');
+            if (goalAge !== null) {
+                goalAgeEl.textContent = `${goalAge}세 달성!`;
+                goalBadgeEl.textContent = goalAge <= 30 ? '🏆 30세 전 미션 성공!' : '조금만 더 힘내보자!';
+            } else {
+                goalAgeEl.textContent = '50세 내 미달성';
+                goalBadgeEl.textContent = '지출을 줄이거나 저축률 UP';
+            }
+
+            document.getElementById('kpiAge50').textContent = formatKoreanMoney(val50);
+
+            const show50 = state.viewMaxAge === 50;
+            document.getElementById('kpiInterestLabel').textContent = show50 ? '50세 총 이자 수익' : '30세 총 이자 수익';
+            document.getElementById('kpiTotalInterest').textContent = formatKoreanMoney(show50 ? int50 : int30);
+            document.getElementById('kpiInterestType').textContent = state.isCompound ? '복리의 마법 ✨' : '단리 적용 중';
+
+            // RPG 배너 업데이트
+            const pct = Math.max(0, Math.min(100, Math.round((val30 / 10000) * 100)));
+            document.getElementById('goalPercentText').textContent = `${pct}%`;
+            document.getElementById('goalProgressBar').style.width = `${pct}%`;
+
+            const badge = document.getElementById('rpgRankBadge');
+            const msg = document.getElementById('rpgMessage');
+            const emoji = document.getElementById('rpgEmoji');
+
+            if (val30 >= 15000) {
+                emoji.textContent = '👑';
+                badge.textContent = 'RANK SSS · 전설의 영앤리치';
+                badge.className = 'px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40';
+                msg.textContent = `대박! 30세에 ${formatKoreanMoney(val30)} 달성! 2억 아파트 매매도 거뜬해요!`;
+            } else if (val30 >= 10000) {
+                emoji.textContent = '🚀';
+                badge.textContent = 'RANK S · 부자 프로젝트 성공';
+                badge.className = 'px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+                msg.textContent = `축하해요! ${goalAge}세에 1억 원을 돌파합니다. 이 페이스라면 50세에 ${formatKoreanMoney(val50)}!`;
+            } else if (val30 >= 7000) {
+                emoji.textContent = '🔥';
+                badge.textContent = 'RANK A · 예비 부자';
+                badge.className = 'px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40';
+                msg.textContent = `아깝다! 30세 1억까지 ${formatKoreanMoney(10000 - val30)} 남았어요. 장애물을 끄거나 저축률을 올려보세요!`;
+            } else {
+                emoji.textContent = '⚠️';
+                badge.textContent = 'RANK B · 소비 주의보!';
+                badge.className = 'px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-400/40';
+                msg.textContent = `지출 장애물 때문에 자산이 크게 줄었어요. 자차·보험·통신료 토글을 확인해 보세요!`;
+            }
+
+            // 차트 & 테이블 갱신
+            const filteredRows = rows.filter(r => r.age <= state.viewMaxAge);
+            renderChart(filteredRows);
+            renderTable(filteredRows);
+        }
+
+        // --- 6. Chart.js 렌더링 ---
+        function renderChart(rows) {
+            const ctx = document.getElementById('assetChart').getContext('2d');
+            const labels = rows.map(r => `${r.age}세`);
+            const principalData = rows.map(r => Math.round(r.cumPrincipal));
+            const totalData = rows.map(r => Math.round(r.cumTotal));
+
+            if (assetChart) {
+                assetChart.destroy();
+            }
+
+            assetChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [
+                        {
+                            label: '누적 총자산 (이자 포함)',
+                            data: totalData,
+                            borderColor: '#38bdf8',
+                            backgroundColor: 'rgba(56, 189, 248, 0.16)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 3,
+                            pointHoverRadius: 6,
+                            pointBackgroundColor: '#38bdf8'
+                        },
+                        {
+                            label: '누적 원금 (순수 저축)',
+                            data: principalData,
+                            borderColor: '#94a3b8',
+                            backgroundColor: 'rgba(148, 163, 184, 0.05)',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            fill: false,
+                            tension: 0.3,
+                            pointRadius: 2,
+                            pointHoverRadius: 5,
+                            pointBackgroundColor: '#94a3b8'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#e2e8f0',
+                                font: { family: '"Noto Sans KR", sans-serif', size: 12, weight: 'bold' },
+                                usePointStyle: true,
+                                padding: 16
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                            titleColor: '#facc15',
+                            bodyColor: '#e2e8f0',
+                            borderColor: 'rgba(148, 163, 184, 0.2)',
+                            borderWidth: 1,
+                            padding: 12,
+                            callbacks: {
+                                label: function(ctx) {
+                                    return `${ctx.dataset.label}: ${formatKoreanMoney(ctx.parsed.y)}`;
+                                }
+                            }
+                        },
+                        annotation: {
+                            annotations: {
+                                goalLine: {
+                                    type: 'line',
+                                    yMin: 10000,
+                                    yMax: 10000,
+                                    borderColor: '#facc15',
+                                    borderWidth: 2,
+                                    borderDash: [6, 6],
+                                    label: {
+                                        display: true,
+                                        content: '🎯 목표: 1억 원',
+                                        position: 'start',
+                                        backgroundColor: 'rgba(250, 204, 21, 0.9)',
+                                        color: '#0f172a',
+                                        font: { weight: 'bold', size: 11 },
+                                        padding: 4,
+                                        borderRadius: 4
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#94a3b8', font: { size: 11 } },
+                            grid: { color: 'rgba(148, 163, 184, 0.08)' }
+                        },
+                        y: {
+                            ticks: {
+                                color: '#94a3b8',
+                                font: { size: 11 },
+                                callback: value => formatShortMoney(value)
+                            },
+                            grid: { color: 'rgba(148, 163, 184, 0.08)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- 7. 타임라인 테이블 렌더링 ---
+        function renderTable(rows) {
+            const tbody = document.getElementById('timelineBody');
+            document.getElementById('tableRangeLabel').textContent = `표시 범위: 13세 ~ ${state.viewMaxAge}세`;
+            tbody.innerHTML = '';
+
+            rows.forEach(r => {
+                const tr = document.createElement('tr');
+                if (r.isGoalYear) {
+                    tr.className = 'bg-amber-500/15 border-l-4 border-l-amber-400 hover:bg-amber-500/20 transition';
+                } else {
+                    tr.className = 'hover:bg-slate-800/50 transition';
+                }
+
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 sm:px-4 whitespace-nowrap">
+                        <span class="font-bold ${r.isGoalYear ? 'text-amber-300' : 'text-white'}">${r.age}세</span>
+                        <span class="text-[11px] text-slate-400 ml-1">${r.stage}</span>
+                    </td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap text-slate-200 font-medium">${r.annualSave.toLocaleString()}만</td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap ${r.obstacleCost > 0 ? 'text-rose-400 font-bold' : 'text-slate-600'}">
+                        ${r.obstacleCost > 0 ? `-${r.obstacleCost.toLocaleString()}만` : '-'}
+                    </td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap text-emerald-400 font-medium">
+                        +${Math.round(r.interest).toLocaleString()}만
+                    </td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap text-slate-400">
+                        ${formatShortMoney(r.cumPrincipal)}
+                    </td>
+                    <td class="py-2.5 px-3 sm:px-4 text-right whitespace-nowrap font-black ${r.isGoalYear ? 'text-amber-300' : 'text-sky-300'}">
+                        ${formatKoreanMoney(r.cumTotal)}
+                    </td>
+                    <td class="py-2.5 px-3 sm:px-4 text-xs ${r.isGoalYear ? 'text-amber-200 font-bold' : 'text-slate-400'}">
+                        ${r.note}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // --- 8. 이벤트 리스너 바인딩 ---
+        function bindEvents() {
+            // 이자율 슬라이더 & 숫자 입력 동기화
+            const rateSlider = document.getElementById('interestRate');
+            const rateInput = document.getElementById('interestRateInput');
+
+            rateSlider.addEventListener('input', (e) => {
+                state.interestRate = parseFloat(e.target.value);
+                rateInput.value = state.interestRate.toFixed(1);
+                calculateAndRender();
+            });
+            rateInput.addEventListener('input', (e) => {
+                let val = parseFloat(e.target.value);
+                if (isNaN(val)) val = 0;
+                val = Math.max(0, Math.min(15, val));
+                state.interestRate = val;
+                rateSlider.value = Math.min(12, val);
+                calculateAndRender();
+            });
+
+            // 단리/복리 토글
+            const btnCompound = document.getElementById('btnCompound');
+            const btnSimple = document.getElementById('btnSimple');
+            btnCompound.addEventListener('click', () => {
+                state.isCompound = true;
+                btnCompound.className = 'px-2.5 py-1 rounded-md bg-sky-500 text-slate-950 transition';
+                btnSimple.className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition';
+                calculateAndRender();
+            });
+            btnSimple.addEventListener('click', () => {
+                state.isCompound = false;
+                btnSimple.className = 'px-2.5 py-1 rounded-md bg-sky-500 text-slate-950 transition';
+                btnCompound.className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition';
+                calculateAndRender();
+            });
+
+            // 공제율 슬라이더
+            const taxSlider = document.getElementById('taxRate');
+            taxSlider.addEventListener('input', (e) => {
+                state.taxRate = parseFloat(e.target.value);
+                document.getElementById('taxRateVal').textContent = state.taxRate;
+                renderSalaryInputs();
+                calculateAndRender();
+            });
+
+            // 장애물 토글
+            document.getElementById('obsCar').addEventListener('change', (e) => {
+                state.obstacles.car = e.target.checked;
+                calculateAndRender();
+            });
+            document.getElementById('obsInsurance').addEventListener('change', (e) => {
+                state.obstacles.insurance = e.target.checked;
+                calculateAndRender();
+            });
+            document.getElementById('obsPhone').addEventListener('change', (e) => {
+                state.obstacles.phone = e.target.checked;
+                calculateAndRender();
+            });
+
+            // 군대 저축액
+            document.getElementById('militarySave').addEventListener('input', (e) => {
+                let val = parseInt(e.target.value, 10);
+                if (isNaN(val) || val < 0) val = 0;
+                state.militarySave = val;
+                calculateAndRender();
+            });
+
+            // 학창시절 저축 배율
+            document.getElementById('studentScale').addEventListener('input', (e) => {
+                state.studentScale = parseInt(e.target.value, 10);
+                document.getElementById('studentScaleVal').textContent = state.studentScale;
+                calculateAndRender();
+            });
+
+            // 차트 30세 / 50세 전환 탭
+            const tab30 = document.getElementById('tab30');
+            const tab50 = document.getElementById('tab50');
+            tab30.addEventListener('click', () => {
+                state.viewMaxAge = 30;
+                tab30.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition';
+                tab50.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+                calculateAndRender();
+            });
+            tab50.addEventListener('click', () => {
+                state.viewMaxAge = 50;
+                tab50.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition';
+                tab30.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+                calculateAndRender();
+            });
+
+            // 기본값 복원
+            document.getElementById('btnReset').addEventListener('click', () => {
+                state = {
+                    interestRate: 4.0,
+                    isCompound: true,
+                    taxRate: 12,
+                    militarySave: 2000,
+                    studentScale: 100,
+                    obstacles: { car: false, insurance: false, phone: false },
+                    brackets: JSON.parse(JSON.stringify(DEFAULT_SALARY_BRACKETS)),
+                    viewMaxAge: state.viewMaxAge
+                };
+                document.getElementById('interestRate').value = 4.0;
+                document.getElementById('interestRateInput').value = '4.0';
+                btnCompound.click();
+                document.getElementById('taxRate').value = 12;
+                document.getElementById('taxRateVal').textContent = 12;
+                document.getElementById('obsCar').checked = false;
+                document.getElementById('obsInsurance').checked = false;
+                document.getElementById('obsPhone').checked = false;
+                document.getElementById('militarySave').value = 2000;
+                document.getElementById('studentScale').value = 100;
+                document.getElementById('studentScaleVal').textContent = 100;
+                renderSalaryInputs();
+                calculateAndRender();
+            });
+
+            // 세금 모달 열기/닫기
+            const taxModal = document.getElementById('taxModal');
+            document.getElementById('btnOpenTaxModal').addEventListener('click', () => {
+                taxModal.classList.remove('hidden');
+                taxModal.classList.add('flex');
+            });
+            const closeTaxModal = () => {
+                taxModal.classList.add('hidden');
+                taxModal.classList.remove('flex');
+            };
+            document.getElementById('btnCloseTaxModal').addEventListener('click', closeTaxModal);
+            document.getElementById('btnCloseTaxModalBottom').addEventListener('click', closeTaxModal);
+            taxModal.addEventListener('click', (e) => {
+                if (e.target === taxModal) closeTaxModal();
+            });
+        }
+
+        // 초기화 실행
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSalaryInputs();
+            bindEvents();
+            calculateAndRender();
+        });
+    </script>
+</body>
+</html>

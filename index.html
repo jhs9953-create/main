@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 반 수업 포털</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      padding: 40px 20px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 40px; }
+    header h1 { font-size: 2rem; color: #111827; margin-bottom: 10px; }
+    header p { color: #6b7280; font-size: 1rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 1px solid #e5e7eb;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      border-color: #3b82f6;
+    }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+    .badge.coming { background: #f3f4f6; color: #6b7280; }
+    .icon { font-size: 2rem; }
+    .card h2 { font-size: 1.2rem; color: #111827; }
+    .card p { font-size: 0.9rem; color: #4b5563; line-height: 1.5; }
+    .card.disabled {
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: #9ca3af;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚀 우리 반 수업 포털</h1>
+      <p>필요한 수업 도구와 프로젝트를 선택해 시작하세요.</p>
+    </header>
+
+    <div class="grid">
+      <!-- 1. 부자 프로젝트 (연결 완료) -->
+      <a class="card" href="rich_project.html">
+        <span class="badge">경제·진로</span>
+        <div class="icon">💰</div>
+        <h2>30세 1억 모으기: 부자 프로젝트</h2>
+        <p>이자율, 연봉, 저축률, 소비 유혹을 직접 조절하며 내 미래 자산을 시뮬레이션해 보세요.</p>
+      </a>
+
+      <!-- 2. 새 웹페이지 추가 예시 (복사해서 사용하세요) -->
+      <a class="card disabled" href="#">
+        <span class="badge coming">준비 중</span>
+        <div class="icon">📐</div>
+        <h2>새 수업 도구 추가 예정</h2>
+        <p>이 카드를 복사해 href에 파일 이름(예: math_game.html)을 넣으면 바로 메뉴가 늘어납니다.</p>
+      </a>
+    </div>
+
+    <footer>
+      이 페이지를 즐겨찾기(북마크)에 추가해 두면 언제든 빠르게 접속할 수 있습니다.
+    </footer>
+  </div>
+</body>
+</html>
