@@ -1,0 +1,38 @@
+[
+  {
+    "category": "경제·진로",
+    "description": "이자율, 연봉, 저축률, 소비 유혹을 직접 조절하며 내 미래 자산을 시뮬레이션해 보세요.",
+    "icon": "💰",
+    "id": "rich-project",
+    "status": "published",
+    "title": "30세 1억 모으기: 부자되기 프로젝트",
+    "url": "rich_project.html"
+  },
+  {
+    "category": "인문, 경제, 정치",
+    "description": "매일 신문 사설 1개를 읽고 문해력을 향상시켜 보세요.",
+    "icon": "📰",
+    "id": "daily-editorial",
+    "status": "published",
+    "title": "매일 사설 문해력 향상",
+    "url": "https://jhs9953-create.github.io/daily-editorial/"
+  },
+  {
+    "category": "컴퓨터",
+    "description": "업무관리시스템에 사용할 첨부파일의 용량을 줄여보세요.",
+    "icon": "📦",
+    "id": "reduce-file-size",
+    "status": "published",
+    "title": "파일 용량 줄이기",
+    "url": "reduce file size.html"
+  },
+  {
+    "category": "준비 중",
+    "description": "새로운 수업 도구가 준비되면 이곳에 추가됩니다.",
+    "icon": "📐",
+    "id": "coming-soon",
+    "status": "coming",
+    "title": "새 수업 도구 추가 예정",
+    "url": ""
+  }
+]

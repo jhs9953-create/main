@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>수업 포털 관리자</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    background: #f4f6f9; color: #1f2937; min-height: 100vh;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 36px 20px 60px; }
+  header { margin-bottom: 24px; }
+  header h1 { font-size: 1.6rem; color: #111827; margin-bottom: 6px; }
+  header p { color: #6b7280; font-size: 0.95rem; line-height: 1.55; }
+  header a { color: #1d4ed8; }
+  .panel {
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 16px;
+    padding: 22px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .panel h2 { font-size: 1.05rem; color: #111827; margin-bottom: 14px; }
+  .panel h2 .step {
+    display: inline-block; background: #2563eb; color: #fff; border-radius: 999px;
+    width: 1.5rem; height: 1.5rem; line-height: 1.5rem; text-align: center;
+    font-size: 0.85rem; margin-right: 8px; vertical-align: middle;
+  }
+  label { display: block; font-size: 0.85rem; font-weight: 700; color: #374151; margin-bottom: 6px; }
+  input[type="text"], input[type="password"], input[type="url"], textarea, select {
+    width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px;
+    font-size: 0.95rem; font-family: inherit; background: #fff; color: #111827;
+  }
+  textarea { resize: vertical; min-height: 64px; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #93c5fd; border-color: #3b82f6; }
+  .hint { font-size: 0.82rem; color: #6b7280; line-height: 1.55; margin-top: 8px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .row > .grow { flex: 1 1 260px; }
+  button {
+    padding: 10px 16px; border-radius: 10px; border: 1px solid #d1d5db;
+    background: #fff; color: #1f2937; font-size: 0.92rem; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  button:hover:not(:disabled) { border-color: #3b82f6; color: #1d4ed8; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+  button.primary:hover:not(:disabled) { background: #1d4ed8; color: #fff; }
+  button.danger:hover:not(:disabled) { border-color: #ef4444; color: #dc2626; }
+  button.small { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
+  #status {
+    display: none; border-radius: 12px; padding: 13px 16px; margin-bottom: 20px;
+    font-size: 0.93rem; line-height: 1.55; white-space: pre-line;
+  }
+  #status.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  #status.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  #status.info { display: block; background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+  .service {
+    display: flex; gap: 14px; align-items: flex-start;
+    border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
+  }
+  .service .emoji { font-size: 1.7rem; line-height: 1.2; }
+  .service .body { flex: 1; min-width: 0; }
+  .service .title { font-weight: 700; color: #111827; }
+  .service .meta { font-size: 0.83rem; color: #6b7280; margin-top: 3px; word-break: break-all; line-height: 1.5; }
+  .tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; border-radius: 999px;
+    padding: 2px 8px; margin-left: 6px; vertical-align: middle;
+  }
+  .tag.published { background: #dcfce7; color: #166534; }
+  .tag.coming { background: #fef9c3; color: #854d0e; }
+  .tag.hidden { background: #e5e7eb; color: #4b5563; }
+  .service .actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .empty { color: #6b7280; text-align: center; padding: 24px 0; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  .form-grid .narrow { max-width: 160px; }
+  @media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .service { flex-direction: column; }
+    .service .actions { justify-content: flex-start; }
+  }
+  details { margin-top: 14px; }
+  summary { cursor: pointer; font-size: 0.88rem; color: #4b5563; font-weight: 600; }
+  details .form-grid { margin-top: 12px; }
+  .dirty-dot { color: #d97706; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🛠️ 수업 포털 관리자</h1>
+    <p>서비스를 추가·수정·삭제하고 <strong>GitHub에 저장</strong>을 누르면 포털에 반영됩니다 (반영까지 1~2분).
+    <a href="index.html" target="_blank" rel="noopener">포털 화면 열기 ↗</a></p>
+  </header>
+
+  <div id="status" role="status"></div>
+
+  <section class="panel">
+    <h2><span class="step">1</span>GitHub 토큰 연결</h2>
+    <div class="row">
+      <div class="grow">
+        <label for="token">토큰 (main 저장소 Contents 읽기·쓰기 권한)</label>
+        <input type="password" id="token" placeholder="github_pat_... 토큰을 붙여넣으세요" autocomplete="off">
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="saveTokenBtn" type="button">이 브라우저에 저장</button>
+      <button id="forgetTokenBtn" type="button" class="danger">토큰 지우기</button>
+      <button id="loadBtn" type="button" class="primary">GitHub에서 불러오기</button>
+    </div>
+    <p class="hint">
+      토큰은 이 컴퓨터 브라우저에만 저장되고, 파일이나 서버로 전송되지 않습니다 (GitHub API 호출에만 사용).
+      공용 컴퓨터에서는 저장하지 말고 사용 후 지워 주세요.
+      토큰이 없다면 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained token 발급 페이지</a>에서
+      Repository access는 <strong>main 저장소만</strong>, Permissions의 Contents는 <strong>Read and write</strong>로 설정해 발급하세요.
+    </p>
+    <details>
+      <summary>저장소 설정 (기본값이 맞으면 건드리지 마세요)</summary>
+      <div class="form-grid">
+        <div><label for="owner">GitHub 계정</label><input type="text" id="owner" value="jhs9953-create"></div>
+        <div><label for="repo">저장소 이름</label><input type="text" id="repo" value="main"></div>
+        <div><label for="branch">브랜치</label><input type="text" id="branch" value="main"></div>
+        <div><label for="path">데이터 파일</label><input type="text" id="path" value="services.json"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2><span class="step">2</span>서비스 목록 <span id="dirtyMark" class="dirty-dot" style="display:none">· 저장 안 된 변경 있음</span></h2>
+    <div id="list"><div class="empty">목록을 불러오는 중입니다…</div></div>
+    <div class="row" style="margin-top:14px">
+      <button id="saveBtn" type="button" class="primary" disabled>GitHub에 저장</button>
+      <button id="exportBtn" type="button">백업 내려받기</button>
+      <button id="importBtn" type="button">백업 불러오기</button>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+    </div>
+    <p class="hint">목록에서 수정·삭제·순서를 바꾼 뒤에는 반드시 <strong>GitHub에 저장</strong>을 눌러야 포털에 반영됩니다.</p>
+  </section>
+
+  <section class="panel">
+    <h2><span class="step">3</span><span id="formTitle">새 서비스 추가</span></h2>
+    <form id="serviceForm">
+      <div class="form-grid">
+        <div class="full">
+          <label for="fTitle">제목 *</label>
+          <input type="text" id="fTitle" placeholder="예: 수학 게임: 분수 대모험" required>
+        </div>
+        <div class="full">
+          <label for="fDesc">설명</label>
+          <textarea id="fDesc" placeholder="카드에 표시될 한두 줄 설명"></textarea>
+        </div>
+        <div>
+          <label for="fCategory">카테고리</label>
+          <input type="text" id="fCategory" placeholder="예: 수학" list="categoryList">
+          <datalist id="categoryList"></datalist>
+        </div>
+        <div class="narrow">
+          <label for="fIcon">이모지</label>
+          <input type="text" id="fIcon" placeholder="🧩" maxlength="8">
+        </div>
+        <div>
+          <label for="fUrl">링크</label>
+          <input type="text" id="fUrl" placeholder="math_game.html 또는 https://...">
+        </div>
+        <div>
+          <label for="fStatus">상태</label>
+          <select id="fStatus">
+            <option value="published">공개</option>
+            <option value="coming">준비 중 (클릭 불가)</option>
+            <option value="hidden">숨김</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint">링크는 같은 저장소의 파일이면 파일명만, 다른 사이트면 전체 주소를 넣으세요. 「준비 중」이면 링크를 비워도 됩니다.</p>
+      <div class="row" style="margin-top:14px">
+        <button type="submit" class="primary" id="submitBtn">목록에 추가</button>
+        <button type="button" id="cancelEditBtn" style="display:none">수정 취소</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TOKEN_KEY = 'classPortalAdminToken';
+  var services = [];
+  var fileSha = null;      // GitHub에 있는 services.json의 현재 sha
+  var loadedFromGitHub = false;
+  var dirty = false;
+  var editingId = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var statusEl = $('status');
+
+  function showStatus(kind, message) {
+    statusEl.className = kind;
+    statusEl.textContent = message;
+    statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function setDirty(value) {
+    dirty = value;
+    $('dirtyMark').style.display = dirty ? 'inline' : 'none';
+    $('saveBtn').disabled = !(loadedFromGitHub && dirty);
+  }
+
+  window.addEventListener('beforeunload', function (e) {
+    if (dirty) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  // ---------- 인코딩 (한글 포함 JSON <-> base64) ----------
+  function encodeBase64(text) {
+    var bytes = new TextEncoder().encode(text);
+    var binary = '';
+    var chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+  function decodeBase64(b64) {
+    var binary = atob(b64.replace(/\s/g, ''));
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  // ---------- GitHub API ----------
+  function apiUrl() {
+    var owner = $('owner').value.trim();
+    var repo = $('repo').value.trim();
+    var path = $('path').value.trim();
+    return 'https://api.github.com/repos/' + encodeURIComponent(owner) + '/' +
+           encodeURIComponent(repo) + '/contents/' + path.split('/').map(encodeURIComponent).join('/');
+  }
+  function headers() {
+    return {
+      'Authorization': 'Bearer ' + $('token').value.trim(),
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+  function describeError(status) {
+    if (status === 401) return '토큰이 거부됐습니다. 토큰이 틀렸거나 만료됐는지 확인해 주세요.';
+    if (status === 403) return '권한이 없습니다. 토큰의 Repository access에 이 저장소가 선택됐는지, Contents 권한이 Read and write인지 확인해 주세요.';
+    if (status === 404) return '저장소나 파일을 찾을 수 없습니다. 저장소 설정과 토큰의 접근 범위를 확인해 주세요.';
+    if (status === 409 || status === 422) return '다른 곳에서 먼저 수정됐습니다. 「GitHub에서 불러오기」로 최신 목록을 다시 받은 뒤 수정해 주세요.';
+    return 'GitHub 요청이 실패했습니다. (상태 코드 ' + status + ')';
+  }
+
+  function normalize(data) {
+    var list = Array.isArray(data) ? data : (data && data.services) || [];
+    return list.map(function (s, i) {
+      return {
+        id: s.id || ('service-' + Date.now().toString(36) + '-' + i),
+        category: s.category || '기타',
+        icon: s.icon || '🧩',
+        title: s.title || '',
+        description: s.description || '',
+        url: s.url || '',
+        status: ['published', 'coming', 'hidden'].indexOf(s.status) >= 0 ? s.status : 'published'
+      };
+    });
+  }
+
+  function loadFromGitHub() {
+    if (!$('token').value.trim()) {
+      showStatus('err', '먼저 토큰을 붙여넣어 주세요.');
+      $('token').focus();
+      return;
+    }
+    $('loadBtn').disabled = true;
+    showStatus('info', 'GitHub에서 목록을 불러오는 중입니다…');
+    fetch(apiUrl() + '?ref=' + encodeURIComponent($('branch').value.trim()), { headers: headers() })
+      .then(function (res) {
+        if (res.status === 404) {
+          // 아직 services.json이 없으면 지금 보이는 목록을 시작점으로 삼아 새로 만듭니다.
+          fileSha = null;
+          loadedFromGitHub = true;
+          setDirty(true);
+          render();
+          showStatus('info', '저장소에 services.json이 아직 없습니다. 지금 목록을 그대로 「GitHub에 저장」하면 새로 만들어집니다.');
+          return null;
+        }
+        if (!res.ok) throw new Error(describeError(res.status));
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data) return;
+        fileSha = data.sha;
+        services = normalize(JSON.parse(decodeBase64(data.content)));
+        loadedFromGitHub = true;
+        cancelEdit();
+        setDirty(false);
+        render();
+        showStatus('ok', '목록을 불러왔습니다. 서비스 ' + services.length + '개가 등록돼 있습니다.');
+      })
+      .catch(function (err) {
+        showStatus('err', err.message || '불러오기에 실패했습니다. 인터넷 연결을 확인해 주세요.');
+      })
+      .finally(function () { $('loadBtn').disabled = false; });
+  }
+
+  function saveToGitHub() {
+    if (!loadedFromGitHub) {
+      showStatus('err', '먼저 「GitHub에서 불러오기」를 눌러 최신 목록을 받아 주세요.');
+      return;
+    }
+    $('saveBtn').disabled = true;
+    showStatus('info', 'GitHub에 저장하는 중입니다…');
+    var body = {
+      message: '수업 포털 서비스 목록 업데이트 (관리자 페이지)',
+      content: encodeBase64(JSON.stringify(services, null, 2) + '\n'),
+      branch: $('branch').value.trim()
+    };
+    if (fileSha) body.sha = fileSha;
+    fetch(apiUrl(), {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, headers()),
+      body: JSON.stringify(body)
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error(describeError(res.status));
+        return res.json();
+      })
+      .then(function (data) {
+        if (data.content && data.content.sha) fileSha = data.content.sha;
+        setDirty(false);
+        showStatus('ok', '저장했습니다. 1~2분 뒤 포털을 새로고침하면 반영된 모습을 볼 수 있습니다.');
+      })
+      .catch(function (err) {
+        showStatus('err', err.message || '저장에 실패했습니다. 변경 내용은 이 화면에 그대로 남아 있습니다.');
+        $('saveBtn').disabled = false;
+      });
+  }
+
+  // ---------- 목록 표시 ----------
+  var STATUS_LABEL = { published: '공개', coming: '준비 중', hidden: '숨김' };
+
+  function render() {
+    var list = $('list');
+    list.innerHTML = '';
+    if (!services.length) {
+      var empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = '등록된 서비스가 없습니다. 아래에서 첫 서비스를 추가해 보세요.';
+      list.appendChild(empty);
+    }
+    services.forEach(function (s, index) {
+      var row = document.createElement('div');
+      row.className = 'service';
+
+      var emoji = document.createElement('div');
+      emoji.className = 'emoji';
+      emoji.textContent = s.icon || '🧩';
+
+      var body = document.createElement('div');
+      body.className = 'body';
+      var title = document.createElement('div');
+      title.className = 'title';
+      title.textContent = s.title;
+      var tag = document.createElement('span');
+      tag.className = 'tag ' + s.status;
+      tag.textContent = STATUS_LABEL[s.status];
+      title.appendChild(tag);
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.textContent = s.category + (s.url ? ' · ' + s.url : ' · 링크 없음') +
+        (s.description ? '\n' + s.description : '');
+      meta.style.whiteSpace = 'pre-line';
+      body.appendChild(title);
+      body.appendChild(meta);
+
+      var actions = document.createElement('div');
+      actions.className = 'actions';
+      [['↑', 'up', '위로'], ['↓', 'down', '아래로'], ['수정', 'edit', '수정'],
+       ['복제', 'duplicate', '복제'], ['삭제', 'delete', '삭제']].forEach(function (spec) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'small' + (spec[1] === 'delete' ? ' danger' : '');
+        btn.textContent = spec[0];
+        btn.title = spec[2];
+        btn.disabled = (spec[1] === 'up' && index === 0) ||
+                       (spec[1] === 'down' && index === services.length - 1);
+        btn.addEventListener('click', function () { handleAction(spec[1], index); });
+        actions.appendChild(btn);
+      });
+
+      row.appendChild(emoji);
+      row.appendChild(body);
+      row.appendChild(actions);
+      list.appendChild(row);
+    });
+
+    // 카테고리 자동완성
+    var datalist = $('categoryList');
+    datalist.innerHTML = '';
+    var seen = {};
+    services.forEach(function (s) {
+      if (s.category && !seen[s.category]) {
+        seen[s.category] = true;
+        var opt = document.createElement('option');
+        opt.value = s.category;
+        datalist.appendChild(opt);
+      }
+    });
+  }
+
+  function handleAction(action, index) {
+    var s = services[index];
+    if (action === 'up' && index > 0) {
+      services.splice(index, 1);
+      services.splice(index - 1, 0, s);
+    } else if (action === 'down' && index < services.length - 1) {
+      services.splice(index, 1);
+      services.splice(index + 1, 0, s);
+    } else if (action === 'edit') {
+      startEdit(s);
+      return;
+    } else if (action === 'duplicate') {
+      var copy = JSON.parse(JSON.stringify(s));
+      copy.id = newId();
+      copy.title = s.title + ' (복사본)';
+      copy.status = 'hidden';
+      services.splice(index + 1, 0, copy);
+    } else if (action === 'delete') {
+      if (!confirm('「' + s.title + '」 서비스를 목록에서 삭제할까요?\n(저장 버튼을 누르기 전까지는 포털에 반영되지 않습니다.)')) return;
+      services.splice(index, 1);
+      if (editingId === s.id) cancelEdit();
+    } else {
+      return;
+    }
+    setDirty(true);
+    render();
+  }
+
+  // ---------- 추가/수정 폼 ----------
+  function newId() {
+    return 'service-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function startEdit(s) {
+    editingId = s.id;
+    $('fTitle').value = s.title;
+    $('fDesc').value = s.description;
+    $('fCategory').value = s.category;
+    $('fIcon').value = s.icon;
+    $('fUrl').value = s.url;
+    $('fStatus').value = s.status;
+    $('formTitle').textContent = '서비스 수정: ' + s.title;
+    $('submitBtn').textContent = '수정 내용 반영';
+    $('cancelEditBtn').style.display = 'inline-block';
+    $('serviceForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('fTitle').focus();
+  }
+
+  function cancelEdit() {
+    editingId = null;
+    $('serviceForm').reset();
+    $('fStatus').value = 'published';
+    $('formTitle').textContent = '새 서비스 추가';
+    $('submitBtn').textContent = '목록에 추가';
+    $('cancelEditBtn').style.display = 'none';
+  }
+
+  $('serviceForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var item = {
+      id: editingId || newId(),
+      category: $('fCategory').value.trim() || '기타',
+      icon: $('fIcon').value.trim() || '🧩',
+      title: $('fTitle').value.trim(),
+      description: $('fDesc').value.trim(),
+      url: $('fUrl').value.trim(),
+      status: $('fStatus').value
+    };
+    if (!item.title) { showStatus('err', '제목을 입력해 주세요.'); return; }
+    if (item.status === 'published' && !item.url) {
+      showStatus('err', '공개 상태에서는 링크가 필요합니다. 링크를 넣거나 상태를 「준비 중」으로 바꿔 주세요.');
+      $('fUrl').focus();
+      return;
+    }
+    if (editingId) {
+      var idx = services.findIndex(function (s) { return s.id === editingId; });
+      if (idx >= 0) services[idx] = item;
+      showStatus('info', '「' + item.title + '」 수정 내용을 목록에 반영했습니다. 「GitHub에 저장」을 눌러야 포털에 적용됩니다.');
+    } else {
+      services.push(item);
+      showStatus('info', '「' + item.title + '」을(를) 목록에 추가했습니다. 「GitHub에 저장」을 눌러야 포털에 적용됩니다.');
+    }
+    cancelEdit();
+    setDirty(true);
+    render();
+  });
+  $('cancelEditBtn').addEventListener('click', cancelEdit);
+
+  // ---------- 토큰 ----------
+  var savedToken = localStorage.getItem(TOKEN_KEY);
+  if (savedToken) $('token').value = savedToken;
+
+  $('saveTokenBtn').addEventListener('click', function () {
+    var token = $('token').value.trim();
+    if (!token) { showStatus('err', '먼저 토큰을 붙여넣어 주세요.'); return; }
+    localStorage.setItem(TOKEN_KEY, token);
+    showStatus('ok', '토큰을 이 브라우저에 저장했습니다. 이제 「GitHub에서 불러오기」를 눌러 주세요.');
+  });
+  $('forgetTokenBtn').addEventListener('click', function () {
+    localStorage.removeItem(TOKEN_KEY);
+    $('token').value = '';
+    showStatus('info', '저장된 토큰을 지웠습니다.');
+  });
+  $('loadBtn').addEventListener('click', loadFromGitHub);
+  $('saveBtn').addEventListener('click', saveToGitHub);
+
+  // ---------- 백업 ----------
+  $('exportBtn').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(services, null, 2) + '\n'], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'services-backup.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  $('importBtn').addEventListener('click', function () { $('importFile').click(); });
+  $('importFile').addEventListener('change', function () {
+    var file = $('importFile').files[0];
+    if (!file) return;
+    file.text().then(function (text) {
+      services = normalize(JSON.parse(text));
+      cancelEdit();
+      setDirty(true);
+      render();
+      showStatus('info', '백업 파일을 목록에 불러왔습니다. 확인한 뒤 「GitHub에 저장」을 눌러 주세요.');
+    }).catch(function () {
+      showStatus('err', '백업 파일을 읽지 못했습니다. services.json 형식인지 확인해 주세요.');
+    });
+    $('importFile').value = '';
+  });
+
+  // ---------- 처음 화면: 현재 포털 목록 미리보기 ----------
+  fetch('services.json', { cache: 'no-store' })
+    .then(function (res) { if (!res.ok) throw new Error(); return res.json(); })
+    .then(function (data) {
+      if (loadedFromGitHub) return;
+      services = normalize(data);
+      render();
+      showStatus('info', '현재 포털 목록을 미리 보여주고 있습니다. 수정하려면 토큰을 연결하고 「GitHub에서 불러오기」를 먼저 눌러 주세요.');
+    })
+    .catch(function () {
+      render();
+      showStatus('info', '토큰을 연결하고 「GitHub에서 불러오기」를 눌러 시작하세요.');
+    });
+})();
+</script>
+</body>
+</html>
