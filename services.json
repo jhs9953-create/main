@@ -1,11 +1,11 @@
 [
   {
-    "id": "rich-project",
-    "category": "경제·진로",
-    "icon": "💰",
-    "title": "30세 1억 모으기: 부자되기 프로젝트",
-    "description": "이자율, 연봉, 저축률, 소비 유혹을 직접 조절하며 내 미래 자산을 시뮬레이션해 보세요.",
-    "url": "rich_project.html",
+    "id": "service-mxyly7fg-ae1w8",
+    "category": "수학",
+    "icon": "✡️",
+    "title": "중학교 수학 LMS",
+    "description": "경구중학교 수학 Learning Management System",
+    "url": "https://jhs9953-create.github.io/math-lms/",
     "status": "published"
   },
   {
@@ -18,24 +18,6 @@
     "status": "published"
   },
   {
-    "id": "reduce-file-size",
-    "category": "컴퓨터",
-    "icon": "📦",
-    "title": "파일 용량 줄이기",
-    "description": "업무관리시스템에 사용할 첨부파일의 용량을 줄여보세요.",
-    "url": "reduce file size.html",
-    "status": "published"
-  },
-  {
-    "id": "service-mxx7wwv2-tdpp4",
-    "category": "게임",
-    "icon": "🧩",
-    "title": "육목 온라인",
-    "description": "육목게임",
-    "url": "https://yukmok.onrender.com",
-    "status": "published"
-  },
-  {
     "id": "service-mxy3ha0n-ivwgk",
     "category": "진로",
     "icon": "🔎",
@@ -45,12 +27,30 @@
     "status": "published"
   },
   {
-    "id": "service-mxyly7fg-ae1w8",
-    "category": "24",
+    "id": "reduce-file-size",
+    "category": "컴퓨터",
+    "icon": "📦",
+    "title": "파일 용량 줄이기",
+    "description": "업무관리시스템에 사용할 첨부파일의 용량을 줄여보세요.",
+    "url": "reduce file size.html",
+    "status": "published"
+  },
+  {
+    "id": "rich-project",
+    "category": "경제·진로",
+    "icon": "💰",
+    "title": "30세 1억 모으기: 부자되기 프로젝트",
+    "description": "이자율, 연봉, 저축률, 소비 유혹을 직접 조절하며 내 미래 자산을 시뮬레이션해 보세요.",
+    "url": "rich_project.html",
+    "status": "published"
+  },
+  {
+    "id": "service-mxx7wwv2-tdpp4",
+    "category": "게임",
     "icon": "🧩",
-    "title": "424242",
-    "description": "242",
-    "url": "2424",
+    "title": "육목 온라인",
+    "description": "육목게임",
+    "url": "https://yukmok.onrender.com",
     "status": "published"
   }
 ]
