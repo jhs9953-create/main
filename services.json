@@ -52,5 +52,14 @@
     "description": "육목게임",
     "url": "https://yukmok.onrender.com",
     "status": "published"
+  },
+  {
+    "id": "service-mxzprdp3-a4wt9",
+    "category": "사회, 지리, 독도",
+    "icon": "❤️",
+    "title": "독도 교육",
+    "description": "독도교육 수업 실천학교",
+    "url": "https://jhs9953-create.github.io/dokdo",
+    "status": "published"
   }
 ]
