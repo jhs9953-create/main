@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>우리 반 수업 포털</title>
+<title>우리학교 포털</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -68,12 +68,12 @@
 <body>
 <div class="container">
   <header>
-    <h1>🚀 경구중학교 수업 포털</h1>
-    <p>필요한 수업 도구와 프로젝트를 선택해 시작하세요.</p>
+    <h1>🚀 경구중학교 포털</h1>
+    <p>필요한 도구와 프로젝트를 선택해 시작하세요.</p>
   </header>
 
   <main class="grid" id="grid">
-    <div class="notice">수업 도구를 불러오는 중입니다…</div>
+    <div class="notice">도구를 불러오는 중입니다…</div>
   </main>
 
   <footer>이 페이지를 즐겨찾기(북마크)에 추가해 두면 언제든 빠르게 접속할 수 있습니다.</footer>
@@ -143,14 +143,14 @@
         var services = Array.isArray(data) ? data : (data.services || []);
         var visible = services.filter(function (s) { return s.status !== 'hidden'; });
         if (!visible.length) {
-          notice('아직 등록된 수업 도구가 없습니다.');
+          notice('아직 등록된 도구가 없습니다.');
           return;
         }
         grid.innerHTML = '';
         visible.forEach(function (service) { grid.appendChild(makeCard(service)); });
       })
       .catch(function () {
-        notice('수업 도구 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.');
+        notice('도구 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.');
       });
   })();
 </script>
