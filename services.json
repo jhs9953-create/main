@@ -9,6 +9,15 @@
     "status": "published"
   },
   {
+    "id": "service-my4hb4mj-5cz15",
+    "category": "학교",
+    "icon": "🏫",
+    "title": "교내 상벌점제 시스템",
+    "description": "교내 상벌점제 시스템",
+    "url": "https://jhs9953-create.github.io/school-points/",
+    "status": "published"
+  },
+  {
     "id": "daily-editorial",
     "category": "인문, 경제, 정치",
     "icon": "📰",
