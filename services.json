@@ -70,5 +70,14 @@
     "description": "독도교육 수업 실천학교",
     "url": "https://jhs9953-create.github.io/dokdo",
     "status": "published"
+  },
+  {
+    "id": "service-my5w42o5-gr9na",
+    "category": "한문, 생활",
+    "icon": "🤓",
+    "title": "매일 고사성어",
+    "description": "하루에 1개, 고사성어 학습",
+    "url": "https://jhs9953-create.github.io/idiom/",
+    "status": "published"
   }
 ]
