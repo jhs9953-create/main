@@ -9,6 +9,15 @@
     "status": "published"
   },
   {
+    "id": "service-my5wamlg-l10z1",
+    "category": "학교",
+    "icon": "🏢",
+    "title": "경구중학교 교직원 업무지원",
+    "description": "경구중학교 교직원 업무지원 사이트입니다.",
+    "url": "https://jhs9953-create.github.io/school-staff",
+    "status": "published"
+  },
+  {
     "id": "service-my4hb4mj-5cz15",
     "category": "학교",
     "icon": "🏫",
