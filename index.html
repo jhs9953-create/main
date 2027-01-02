@@ -3,158 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>우리학교 포털</title>
+<meta name="color-scheme" content="light dark">
+<title>경구중학교 포털</title>
 <style>
+  :root { --bg: #fff; --ink: #131c2b; --muted: #566275; --line: #c3cbd8; --sunk: #f3f5f9; --accent: #2249cf; --page: #e9edf4; --page-line: #cfd6e2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11161f; --ink: #edf1f8; --muted: #a6b1c3; --line: #3b475a; --sunk: #1c2432; --accent: #8fabff; --page: #dfe4ec; --page-line: #b9c2d0; }
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
-    background: #f4f6f9;
-    color: #1f2937;
-    min-height: 100vh;
+    min-height: 100vh; background: var(--bg); color: var(--ink);
+    font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere;
   }
-  .container { max-width: 960px; margin: 0 auto; padding: 48px 20px 40px; }
-  header { text-align: center; margin-bottom: 36px; }
-  header h1 { font-size: 2rem; color: #111827; margin-bottom: 10px; }
-  header p { color: #6b7280; font-size: 1rem; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
+  .container { max-width: 1240px; margin: 0 auto; padding: 64px 32px 48px; }
+
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-bottom: 40px; }
+  h1 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.15; letter-spacing: -.045em; }
+  header p { color: var(--muted); font-size: 18px; margin-top: 10px; }
+  .search { position: relative; flex: 0 1 320px; }
+  .search svg { position: absolute; left: 15px; top: 15px; color: var(--muted); pointer-events: none; }
+  .search input {
+    width: 100%; height: 52px; padding: 0 16px 0 46px; border: 1px solid var(--line); border-radius: 12px;
+    font: inherit; font-size: 17px; color: inherit; background: var(--bg); -webkit-appearance: none; appearance: none;
   }
-  .card {
-    display: block;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 16px;
-    padding: 24px;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  .search input::placeholder { color: var(--muted); opacity: 1; }
+  .search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+
+  /* 책장 */
+  .shelf { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 28px 20px; }
+  .book {
+    position: relative; display: block; height: 100%; min-height: 306px; border-radius: 4px 12px 12px 4px;
+    color: #fff; text-decoration: none; perspective: 1100px;
+    background: repeating-linear-gradient(var(--page) 0 27px, var(--page-line) 27px 28px);
   }
-  a.card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-    border-color: #3b82f6;
+  .cover {
+    position: relative; display: flex; flex-direction: column; height: 100%; min-height: inherit;
+    padding: 20px 18px 16px 28px; border-radius: inherit; overflow: hidden; background: var(--cover);
+    transform-origin: left center; transition: transform .38s cubic-bezier(.2, .8, .2, 1);
   }
-  .badge {
-    display: inline-block;
-    background: #dbeafe;
-    color: #1d4ed8;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 14px;
+  .cover::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 12px; background: rgba(0, 0, 0, .24); }
+  .category { font-size: 14px; line-height: 1.4; }
+  .title { font-size: 22px; font-weight: 700; line-height: 1.32; letter-spacing: -.035em; margin-top: 6px; }
+  .desc { font-size: 14.5px; line-height: 1.5; margin-top: 10px; }
+  .icon { align-self: flex-end; margin-top: auto; padding-top: 16px; font-size: 62px; line-height: 1.1; }
+  a.book:hover .cover, a.book:focus-visible .cover { transform: rotateY(-24deg); }
+  a.book:active .cover { transform: rotateY(-32deg); }
+  a.book:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .book.coming .cover { background: var(--sunk); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+  .book.coming .cover::before { background: var(--line); }
+  .book.coming .icon { filter: grayscale(1); opacity: .55; }
+  .book.coming b { color: var(--ink); }
+
+  .notice { color: var(--muted); font-size: 17px; padding: 40px 0; }
+  footer { color: var(--muted); font-size: 15px; margin-top: 56px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 560px) {
+    .container { padding: 36px 18px 36px; }
+    header { margin-bottom: 26px; gap: 20px; }
+    header p { font-size: 16px; }
+    .search { flex: 1 1 100%; }
+    .shelf { grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+    .book { min-height: 236px; }
+    .cover { padding: 15px 12px 12px 21px; }
+    .cover::before { width: 9px; }
+    .title { font-size: 18px; margin-top: 4px; }
+    .desc { font-size: 14px; margin-top: 7px; }
+    .icon { font-size: 44px; padding-top: 12px; }
+    footer { margin-top: 40px; }
   }
-  .badge.coming { background: #f3f4f6; color: #6b7280; }
-  .icon { font-size: 2rem; line-height: 1.2; min-height: 2.4rem; margin-bottom: 10px; }
-  .card h2 { font-size: 1.2rem; color: #111827; margin-bottom: 8px; }
-  .card p { font-size: 0.9rem; color: #4b5563; line-height: 1.55; }
-  .card.disabled { opacity: 0.65; }
-  .notice {
-    grid-column: 1 / -1;
-    text-align: center;
-    color: #6b7280;
-    background: #ffffff;
-    border: 1px dashed #d1d5db;
-    border-radius: 16px;
-    padding: 32px 20px;
-    line-height: 1.6;
+  @media (prefers-reduced-motion: reduce) {
+    .cover { transition: none; }
+    a.book:hover .cover, a.book:focus-visible .cover, a.book:active .cover { transform: none; }
+    a.book:hover { outline: 3px solid var(--accent); outline-offset: 4px; }
   }
-  footer { text-align: center; color: #9ca3af; font-size: 0.85rem; margin-top: 40px; }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <h1>🚀 경구중학교 포털</h1>
-    <p>필요한 도구와 프로젝트를 선택해 시작하세요.</p>
+    <div>
+      <h1>경구중학교 포털</h1>
+      <p>필요한 도구와 프로젝트를 선택해 시작하세요.</p>
+    </div>
+    <form class="search" id="searchForm" role="search" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+      <input type="search" id="search" placeholder="이름이나 과목으로 찾기" aria-label="서비스 찾기" autocomplete="off">
+    </form>
   </header>
-
-  <main class="grid" id="grid">
-    <div class="notice">도구를 불러오는 중입니다…</div>
+  <main>
+    <ul class="shelf" id="shelf"></ul>
+    <p class="notice" id="notice" role="status">도구를 불러오는 중입니다…</p>
   </main>
-
   <footer>이 페이지를 즐겨찾기(북마크)에 추가해 두면 언제든 빠르게 접속할 수 있습니다.</footer>
 </div>
 
 <script>
-  // 서비스 목록은 services.json에서 읽어옵니다.
-  // 추가·수정·삭제는 admin.html 관리자 페이지에서 하세요.
-  (function () {
-    var grid = document.getElementById('grid');
+// 서비스 목록은 services.json에서 읽어옵니다.
+// 추가·수정·삭제는 admin.html 관리자 페이지에서 하세요.
+(function () {
+  // 표지 색: 카테고리마다 하나씩, 목록에 나온 순서대로 씁니다.
+  var COVERS = ['#2249cf', '#0d6b4c', '#b33a26', '#6b3a94', '#0b6278', '#8a5200', '#a82c5c', '#25324d', '#4b6413'];
+  var shelf = document.getElementById('shelf');
+  var notice = document.getElementById('notice');
+  var search = document.getElementById('search');
+  var books = [];
 
-    function notice(text) {
-      grid.innerHTML = '';
-      var div = document.createElement('div');
-      div.className = 'notice';
-      div.textContent = text;
-      grid.appendChild(div);
-    }
+  function say(text) { notice.textContent = text; notice.hidden = !text; }
 
-    function makeCard(service) {
-      var isComing = service.status === 'coming' || !service.url;
-      var card = document.createElement(isComing ? 'div' : 'a');
-      card.className = 'card' + (isComing ? ' disabled' : '');
-      if (!isComing) {
-        card.href = service.url;
-        card.target = '_blank';
-        card.rel = 'noopener noreferrer';
-        card.addEventListener('click', function () {
-          if (window.goatcounter && window.goatcounter.count) {
-            window.goatcounter.count({
-              path: 'card-click/' + (service.title || service.url),
-              title: '카드 클릭: ' + (service.title || ''),
-              event: true
-            });
-          }
-        });
-      }
-      if (isComing) card.setAttribute('aria-disabled', 'true');
+  function span(className, text, tag) {
+    var el = document.createElement(tag || 'span');
+    el.className = className;
+    el.textContent = text;
+    return el;
+  }
 
-      var badge = document.createElement('span');
-      badge.className = 'badge' + (isComing ? ' coming' : '');
-      badge.textContent = service.category || '기타';
-
-      var icon = document.createElement('div');
-      icon.className = 'icon';
-      icon.textContent = service.icon || '🧩';
-
-      var title = document.createElement('h2');
-      title.textContent = service.title || '';
-
-      var desc = document.createElement('p');
-      desc.textContent = service.description || '';
-
-      card.appendChild(badge);
-      card.appendChild(icon);
-      card.appendChild(title);
-      card.appendChild(desc);
-      return card;
-    }
-
-    fetch('services.json', { cache: 'no-store' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('services.json을 불러오지 못했습니다.');
-        return res.json();
-      })
-      .then(function (data) {
-        var services = Array.isArray(data) ? data : (data.services || []);
-        var visible = services.filter(function (s) { return s.status !== 'hidden'; });
-        if (!visible.length) {
-          notice('아직 등록된 도구가 없습니다.');
-          return;
+  function makeBook(service, color) {
+    var isComing = service.status === 'coming' || !service.url;
+    var book = document.createElement(isComing ? 'div' : 'a');
+    book.className = 'book' + (isComing ? ' coming' : '');
+    if (!isComing) {
+      book.href = service.url;
+      book.target = '_blank';
+      book.rel = 'noopener noreferrer';
+      book.addEventListener('click', function () {
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({
+            path: 'card-click/' + (service.title || service.url),
+            title: '카드 클릭: ' + (service.title || ''),
+            event: true
+          });
         }
-        grid.innerHTML = '';
-        visible.forEach(function (service) { grid.appendChild(makeCard(service)); });
-      })
-      .catch(function () {
-        notice('도구 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.');
       });
-  })();
+    }
+    var cover = span('cover', '');
+    cover.style.setProperty('--cover', color);
+    cover.appendChild(span('category', isComing ? '준비 중' : service.category || '기타'));
+    cover.appendChild(span('title', service.title || '', 'b'));
+    // 제목과 똑같은 설명은 반복하지 않습니다
+    if (service.description && service.description !== service.title) cover.appendChild(span('desc', service.description));
+    var icon = span('icon', service.icon || '🧩');
+    icon.setAttribute('aria-hidden', 'true');
+    cover.appendChild(icon);
+    book.appendChild(cover);
+    if (!isComing) book.appendChild(span('sr-only', '(새 창에서 열기)'));
+
+    var item = document.createElement('li');
+    item.appendChild(book);
+    return item;
+  }
+
+  function plain(text) { return String(text || '').toLowerCase().replace(/\s+/g, ''); }
+
+  function filter() {
+    var query = plain(search.value), shown = 0;
+    books.forEach(function (b) {
+      b.el.hidden = b.text.indexOf(query) < 0;
+      if (!b.el.hidden) shown++;
+    });
+    say(shown ? '' : '「' + search.value.trim() + '」에 맞는 서비스가 없습니다. 다른 낱말로 찾아보세요.');
+  }
+  search.addEventListener('input', filter);
+  document.getElementById('searchForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var left = books.filter(function (b) { return !b.el.hidden; });
+    var link = left.length === 1 && left[0].el.querySelector('a');
+    if (link) link.click();   // 하나만 남았을 때 Enter를 누르면 바로 엽니다
+  });
+
+  fetch('services.json', { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('services.json을 불러오지 못했습니다.');
+      return res.json();
+    })
+    .then(function (data) {
+      var services = Array.isArray(data) ? data : (data.services || []);
+      var visible = services.filter(function (s) { return s.status !== 'hidden'; });
+      if (!visible.length) { say('아직 등록된 도구가 없습니다.'); return; }
+      var colorOf = {}, used = 0;
+      visible.forEach(function (s) {
+        var key = s.category || '기타';
+        if (!colorOf[key]) colorOf[key] = COVERS[used++ % COVERS.length];
+        var el = makeBook(s, colorOf[key]);
+        books.push({ el: el, text: plain([s.title, s.category, s.description].join(' ')) });
+        shelf.appendChild(el);
+      });
+      document.getElementById('searchForm').hidden = false;
+      say('');
+    })
+    .catch(function () {
+      say('도구 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.');
+    });
+})();
 </script>
-<script data-goatcounter="https://gyeonggu.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://gyeonggu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
