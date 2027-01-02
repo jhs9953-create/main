@@ -9,21 +9,21 @@
     "status": "published"
   },
   {
-    "id": "service-mxyly7fg-ae1w8",
-    "category": "수학",
-    "icon": "✡️",
-    "title": "중학교 수학 LMS",
-    "description": "경구중학교 수학 Learning Management System",
-    "url": "https://jhs9953-create.github.io/math-lms/",
-    "status": "published"
-  },
-  {
     "id": "service-my4hb4mj-5cz15",
     "category": "학교",
     "icon": "🏫",
     "title": "교내 상벌점제 시스템",
     "description": "교내 상벌점제 시스템",
     "url": "https://jhs9953-create.github.io/school-points/",
+    "status": "published"
+  },
+  {
+    "id": "service-mxyly7fg-ae1w8",
+    "category": "수학",
+    "icon": "✡️",
+    "title": "중학교 수학 LMS",
+    "description": "경구중학교 수학 Learning Management System",
+    "url": "https://jhs9953-create.github.io/math-lms/",
     "status": "published"
   },
   {
