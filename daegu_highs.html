@@ -1,339 +1,314 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>대구 고교학점제 연습</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-/* Layout: 학기별 편성표(왼쪽) + 졸업요건 점검판(오른쪽, 고정). 좁은 화면에서는 한 줄로 쌓는다. */
-:root {
-  --bg: #F2F4F1;
-  --surface: #FFFFFF;
-  --surface-2: #E9EDE8;
-  --fg: #18262B;
-  --muted: #55676C;
-  --line: #D3DAD4;
-  --accent: #14566B;
-  --accent-soft: #D9EAF0;
-  --accent-fg: #FFFFFF;
-  --good: #1D7A4B;
-  --good-soft: #DDF0E4;
-  --warn: #85560A;
-  --warn-soft: #FBEBC8;
-  --bad: #B3261E;
-  --bad-soft: #F8DEDB;
-  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #101719; --surface: #182226; --surface-2: #1F2C31; --fg: #E7EEEC; --muted: #9DB0B3;
-    --line: #2C3B40; --accent: #6CC1DB; --accent-soft: #1B3A45; --accent-fg: #0E1A1E;
-    --good: #5FD08E; --good-soft: #173324; --warn: #F0C25A; --warn-soft: #3A2E10;
-    --bad: #FF8F85; --bad-soft: #3E1B18; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #101719; --surface: #182226; --surface-2: #1F2C31; --fg: #E7EEEC; --muted: #9DB0B3;
-  --line: #2C3B40; --accent: #6CC1DB; --accent-soft: #1B3A45; --accent-fg: #0E1A1E;
-  --good: #5FD08E; --good-soft: #173324; --warn: #F0C25A; --warn-soft: #3A2E10;
-  --bad: #FF8F85; --bad-soft: #3E1B18; color-scheme: dark;
-}
-* { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--fg);
-  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
-  padding-block: 20px 48px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-.wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-h1, h2, h3 { margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); font-weight: 700; letter-spacing: -0.02em; }
-.lede { margin: 4px 0 0; color: var(--muted); max-width: 62ch; }
-.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
-button { font: inherit; color: inherit; }
-.btn {
-  border: 1px solid var(--line); background: var(--surface); border-radius: 8px;
-  padding: 8px 14px; cursor: pointer; font-weight: 500; min-height: 40px;
-}
-.btn:hover { border-color: var(--accent); }
-.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-.btn.danger { color: var(--bad); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root{--bg:#fff;--sunk:#f2f6f7;--ink:#10262d;--muted:#51666d;--line:#d3dfe2;--accent:#0b6278;--accent-press:#084c5d;--accent-ink:#fff;--accent-soft:#e3f1f4;--good:#0d6b4c;--good-soft:#e3f4ec;--warn:#865000;--warn-soft:#fdf1dc;--bad:#b3281b;--bad-soft:#fdeae7;--plum:#7a3f8f;--plum-soft:#f5eaf8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f191d;--sunk:#17252a;--ink:#e9f2f4;--muted:#a3b8be;--line:#2c4047;--accent:#6ecbe2;--accent-press:#93dbec;--accent-ink:#06232b;--accent-soft:#153b46;--good:#6fd3a5;--good-soft:#143427;--warn:#f0c069;--warn-soft:#3a2c12;--bad:#ff9f92;--bad-soft:#44201b;--plum:#d9a6ea;--plum-soft:#37223f;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:16px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3,h4{line-height:1.32;letter-spacing:-.035em}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:44px 28px 60px}
+header h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.05em}
+.lede{color:var(--muted);font-size:18px;margin-top:8px}
+details>summary{cursor:pointer;font-weight:700;color:var(--muted);padding:8px 0;font-size:15px}
+details>summary:hover{color:var(--ink)}
+details p{color:var(--muted);font-size:15px;max-width:60em;margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:var(--sunk);font-weight:700;line-height:1.35}
+.btn:hover:not(:disabled){background:var(--line)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover:not(:disabled){background:var(--accent-press)}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{min-height:54px;font-size:17px;padding:12px 26px}
+input[type=text],textarea,select{width:100%;min-height:50px;padding:10px 14px;background:var(--bg);border:1px solid #98abb2;border-radius:10px;font-size:16px}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+::placeholder{color:var(--muted);opacity:1}
 
-.notice {
-  background: var(--warn-soft); color: var(--fg); border: 1px solid var(--line);
-  border-left: 4px solid var(--warn); border-radius: 8px; padding: 12px 14px; font-size: 14px;
-}
-.notice strong { color: var(--warn); }
+/* 학교와 희망 학과 */
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.slot{border-radius:16px;padding:22px 24px;background:var(--sunk);display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:164px}
+.slot .q{font-size:15px;color:var(--muted);font-weight:700}
+.slot b{font-size:23px;line-height:1.35;letter-spacing:-.035em}
+.slot p{font-size:15.5px;color:var(--muted)}
+.slot .row{margin-top:auto;padding-top:14px}
+.slot .btn{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.slot.need{background:var(--accent);color:var(--accent-ink)}
+.slot.need .q,.slot.need p{color:inherit}
+.slot.need .btn{background:var(--bg);color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rev{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.rev h2{font-size:20px}
+.rev-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;margin-top:12px}
+.rev h3{font-size:16px;display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+.rev h3 span{font-weight:400;color:var(--muted);font-size:15px;letter-spacing:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.rtag{display:inline-flex;align-items:center;min-height:34px;border:0;border-radius:7px;padding:5px 11px;font-size:15px;line-height:1.35;text-align:left;background:var(--sunk);color:var(--muted)}
+.rtag.done{background:var(--good-soft);color:var(--good);font-weight:700}
+.rtag.avail{background:var(--warn-soft);color:var(--warn);font-weight:700}
+button.rtag:hover{text-decoration:underline}
+.rtag.check{color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.rev-note{font-size:15px;color:var(--muted);margin-top:10px;white-space:pre-wrap}
+.rev .key{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14.5px;color:var(--muted);margin-top:14px}
+.rev .row{margin-top:16px}
 
-.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
-.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.field label { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
-select, input[type="text"], textarea {
-  font: inherit; color: var(--fg); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 40px; max-width: 100%;
-}
-textarea { width: 100%; min-height: 160px; font-family: var(--font-num); font-size: 13px; line-height: 1.5; }
-#school { min-width: min(100%, 340px); }
-.spacer { flex: 1 1 0; }
+/* 과목 고르기 */
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:44px;margin-top:44px;align-items:start}
+.top{position:sticky;top:0;z-index:4;background:var(--bg)}
+.picked{display:none}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 0}
+.tab{border:0;border-radius:12px;background:var(--sunk);padding:9px 10px;min-height:60px;text-align:center;line-height:1.35}
+.tab b{display:block;font-size:18px}
+.tab span{font-size:14.5px;color:var(--muted)}
+.tab.full span{color:var(--good);font-weight:700}
+.tab[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+.tab[aria-selected=true] span{color:inherit}
+.types{border-bottom:1px solid var(--line);margin:4px 0 30px}
+.types dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;padding:4px 0 14px;font-size:15px;align-items:center}
+.types dd{color:var(--muted)}
+.sem{margin-bottom:52px}
+.sem-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px}
+.sem h2{font-size:27px}
+.sem-head span{color:var(--muted);font-size:15.5px}
+.fixed{margin:10px 0 24px;font-size:16px;line-height:1.75;color:var(--muted)}
+.fixed b{color:var(--ink)}
+.fixed span{white-space:nowrap}
+.fixed i{font-style:normal;color:var(--good);font-weight:700}
+.block{margin-top:26px;scroll-margin-top:96px}
+.block-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.block h3{font-size:19px}
+.left{font-size:15px;font-weight:700;color:var(--warn);background:var(--warn-soft);border-radius:7px;padding:4px 10px;line-height:1.4}
+.block.done .left{color:var(--good);background:var(--good-soft)}
+.subj{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.subj.solo{grid-template-columns:minmax(0,1fr)}
+.subj h4{font-size:16px;padding-top:13px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:8px}
+.opt{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 10px;align-content:center;min-height:62px;padding:9px 12px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;line-height:1.4;scroll-margin-top:120px}
+.opt:hover{box-shadow:inset 0 0 0 2px var(--accent)}
+.opt input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin-top:2px;border-radius:6px;box-shadow:inset 0 0 0 2px #8ea2a9;cursor:inherit}
+.opt input:checked{box-shadow:none;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 11.5 3.7 3.7 7.3-8'/%3E%3C/svg%3E")}
+.opt .nm{font-weight:700}
+.opt small{grid-column:2;font-size:14px;color:var(--muted)}
+.opt .warnline{color:var(--warn);font-weight:700}
+.opt.on{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.opt.dis{cursor:not-allowed;background:var(--sunk);box-shadow:none;color:var(--muted)}
+.opt:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opt :focus-visible{outline:0}
+.ty{font-weight:700;border-radius:5px;padding:1px 6px;font-size:13.5px;background:var(--sunk);color:var(--muted)}
+.ty-진로{background:var(--accent-soft);color:var(--accent)}
+.ty-융합{background:var(--plum-soft);color:var(--plum)}
+.opt.on .ty{background:var(--bg)}
+.want{font-size:13.5px;font-weight:700;color:var(--good)}
+.flash{animation:flash 1.8s}
+@keyframes flash{0%,60%{background:var(--warn-soft)}}
+.next{display:flex;justify-content:flex-end}
 
-.panel {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px;
-  display: flex; flex-direction: column; gap: 12px;
-}
-.panel h2 { font-size: 1.05rem; }
-.panel p { margin: 0; color: var(--muted); font-size: 14px; }
-.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
-.err { color: var(--bad); font-size: 13px; white-space: pre-wrap; margin: 0; }
+/* 졸업 점검 */
+.side{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;padding:4px 4px 20px;display:flex;flex-direction:column;gap:30px}
+.side h2{font-size:18px;margin-bottom:8px}
+.total{font-size:48px;font-weight:700;line-height:1.1;letter-spacing:-.05em}
+.total small{font-size:19px;font-weight:400;color:var(--muted);letter-spacing:-.02em}
+.meter{height:9px;background:var(--line);border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .35s}
+.meter.ok i{background:var(--good)}.meter.over i{background:var(--bad)}
+.total+.meter{margin:12px 0 10px}
+.fact{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;color:var(--muted);padding:3px 0}
+.fact b{color:var(--ink)}.fact.over b{color:var(--bad)}
+.todo{list-style:none}
+.todo li{border-top:1px solid var(--line)}
+.todo li:last-child{border-bottom:1px solid var(--line)}
+.todo button,.todo div{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 0;font-size:15px;line-height:1.45}
+.todo button b{display:block}
+.todo button:hover b{color:var(--accent);text-decoration:underline}
+.todo button span{color:var(--muted)}
+.todo .bad{color:var(--bad);font-weight:700}.todo .warn{color:var(--warn)}
+.passed{background:var(--good-soft);color:var(--good);font-weight:700;border-radius:10px;padding:13px 16px}
+.groups{display:grid;gap:9px}
+.g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px;line-height:1.45}
+.g .meter{grid-column:1/-1;height:6px}
+.g .ok{color:var(--good);font-weight:700}
+.side .tip{font-size:14px;color:var(--muted);margin-top:10px}
+.mine div{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:8px;font-size:15px;padding:3px 0}
+.mine span:first-child{color:var(--muted)}
+.dock{display:none}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:14px}
 
-.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; }
-.stat .k { font-size: 12px; color: var(--muted); }
-.stat .v { font-size: 1.25rem; font-weight: 600; }
-.stat .v small { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
-.stat.bad .v { color: var(--bad); }
-.stat.good .v { color: var(--good); }
+/* 창 */
+dialog{margin:auto;border:0;border-radius:18px;padding:0;width:min(860px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:var(--bg);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(6,28,35,.6)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px 12px}
+.dh h2{font-size:24px}
+.db{padding:0 24px 24px;overflow:auto;min-height:0;display:flex;flex-direction:column;gap:12px}
+.db label{font-size:15px;font-weight:700;display:block;margin-bottom:5px}
+.db>p,.guide{font-size:15px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.dchip{border:0;border-radius:8px;background:var(--sunk);padding:7px 12px;min-height:40px;font-size:15px}
+.dchip:hover{background:var(--line)}
+.dchip.on{background:var(--ink);color:var(--bg);font-weight:700}
+.list{overflow:auto;min-height:0;display:grid;align-content:start}
+#schoolDlg .db,#majorDlg .db{overflow:hidden;flex:1}
+#schoolDlg,#majorDlg{height:min(760px,calc(100dvh - 28px))}
+#schoolList{grid-template-columns:1fr 1fr;gap:0 20px;flex:1}
+.item{border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:11px 10px;min-height:52px;line-height:1.4;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item:hover{background:var(--sunk)}
+.item b{font-weight:700}
+.item small{font-size:14px;color:var(--muted);display:block}
+.item>small{flex:none}
+.item.on{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;flex:1;min-height:0}
+.two>div{display:flex;flex-direction:column;gap:10px;min-height:0}
+.empty{color:var(--muted);padding:18px 4px}
+textarea{min-height:200px;font-size:15px;line-height:1.6;resize:vertical}
+#sumText{min-height:min(440px,50vh)}
+.guide code{background:var(--sunk);border-radius:4px;padding:1px 6px}
+.err{color:var(--bad)!important;white-space:pre-wrap}
+.err:empty{display:none}
+.pair{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:30px;width:max-content;max-width:min(560px,calc(100vw - 32px));background:var(--ink);color:var(--bg);font-weight:700;border-radius:12px;padding:13px 20px;z-index:20}
 
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
-.years { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-.year-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; border-bottom: 2px solid var(--fg); padding-bottom: 4px; }
-.year-head h2 { font-size: 1.1rem; }
-.year-head span { color: var(--muted); font-size: 13px; }
-.sems { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.sem { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.sem-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.sem-head h3 { font-size: 1rem; }
-.pill { font-family: var(--font-num); font-size: 12px; background: var(--surface-2); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
-.label-s { font-size: 11px; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
-.chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.chip { background: var(--surface-2); border-radius: 6px; padding: 2px 8px; font-size: 13px; display: inline-flex; gap: 6px; align-items: baseline; }
-.chip b { font-family: var(--font-num); font-weight: 500; color: var(--muted); font-size: 12px; }
-.block { border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.block.done { border-color: var(--good); }
-.block-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-.block-head strong { font-size: 14px; }
-.status { font-family: var(--font-num); font-size: 12px; color: var(--warn); white-space: nowrap; }
-.block.done .status { color: var(--good); }
-.opt {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 2px 8px; align-items: center;
-  padding: 7px 8px; border-radius: 8px; cursor: pointer; border: 1px solid transparent;
+@media (prefers-color-scheme:dark){.opt input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%2306232b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 11.5 3.7 3.7 7.3-8'/%3E%3C/svg%3E")}}
+@media (min-width:1021px){
+  .tab{min-height:44px;padding:6px 10px}
+  .tab b{display:inline;font-size:17px;margin-right:8px}
+  .picked{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:4px 0 12px;border-bottom:1px solid var(--line)}
+  .picked div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.4}
+  .picked b{padding-top:3px}
+  .picked p{display:flex;align-content:flex-start;flex-wrap:wrap;gap:4px}
+  .picked span{color:var(--muted);padding-top:3px}
+  .picked button{border:0;border-radius:6px;padding:3px 8px;background:var(--accent);color:var(--accent-ink);font-weight:700}
+  .picked button:hover{background:var(--accent-press)}
+  .types{border:0;margin:6px 0 14px}
+  .sem{margin-bottom:36px}
+  .sem h2{font-size:23px}
+  .fixed{margin:4px 0 14px;font-size:15px;line-height:1.6}
+  .block{margin-top:18px;scroll-margin-top:110px}
+  .block-head{padding-bottom:6px;border-bottom-width:1px}
+  .block h3{font-size:17px}
+  .left{font-size:14px;padding:2px 8px}
+  .subj{padding:6px 0;gap:10px}
+  .subj h4{font-size:15px;padding-top:7px;line-height:1.35}
+  .opts{grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:5px}
+  .opt{grid-template-columns:17px minmax(0,1fr) auto;gap:0 7px;min-height:36px;padding:6px 9px;border-radius:8px;font-size:15px;line-height:1.35;align-items:center}
+  .opt input{width:17px;height:17px;margin:0;border-radius:5px;background-size:100%!important}
+  .opt .nm{font-weight:400}
+  .opt .meta{grid-column:3;font-size:13px;white-space:nowrap}
+  .opt small{font-size:13px}
+  .opt small:not(.meta){grid-column:2/-1}
+  .ty{font-size:12.5px;padding:1px 5px}
+  .want{font-size:12.5px}.want .u{display:none}
+  .opt.on{background:var(--accent);color:var(--accent-ink)}
+  .opt.on .nm{font-weight:700}
+  .opt.on small,.opt.on .want{color:inherit}
+  .opt.on .ty{background:none;color:inherit;padding:0}
+  .opt.on input{box-shadow:0 0 0 1px var(--accent-ink)}
+  .flash{animation:none;outline:3px solid var(--warn);outline-offset:3px}
 }
-.opt:hover { background: var(--surface-2); }
-.opt.on { background: var(--accent-soft); border-color: var(--accent); }
-.opt.dis { opacity: 0.5; cursor: not-allowed; }
-.opt input { accent-color: var(--accent); width: 17px; height: 17px; margin: 0; }
-.opt .nm { font-weight: 500; overflow-wrap: anywhere; }
-.opt .cr { font-family: var(--font-num); font-size: 13px; color: var(--muted); }
-.opt .sub { grid-column: 2 / -1; font-size: 12px; color: var(--muted); }
-.opt .sub.warnline { color: var(--warn); font-weight: 500; }
-.tg { font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; color: var(--muted); white-space: nowrap; }
-.tg-진로 { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.tg-융합 { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
-
-.side { position: sticky; top: calc(12px + env(safe-area-inset-top, 0px)); max-height: calc(100vh - 24px); overflow: auto; display: flex; flex-direction: column; gap: 14px; }
-.meter { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-.meter > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
-.meter.ok > i { background: var(--good); }
-.meter.over > i { background: var(--bad); }
-.grow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; font-size: 13px; align-items: center; }
-.grow .meter { grid-column: 1 / -1; height: 6px; }
-.grow .gn { overflow-wrap: anywhere; }
-.issues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
-.issues li { padding: 6px 10px; border-radius: 8px; }
-.issues .bad { background: var(--bad-soft); color: var(--bad); }
-.issues .warn { background: var(--warn-soft); color: var(--warn); }
-.issues .ok { background: var(--good-soft); color: var(--good); }
-.mine { font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
-.mine div { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 8px; }
-.mine dt, .mine .g { color: var(--muted); }
-.foot { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
-.foot a { color: var(--accent); }
-#toast {
-  position: fixed; left: 50%; transform: translateX(-50%);
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg);
-  padding: 9px 16px; border-radius: 999px; font-size: 14px; max-width: 90vw; z-index: 20;
+@media (max-width:1020px){
+  .plan{grid-template-columns:minmax(0,1fr);gap:20px}
+  .side{position:static;max-height:none;border-top:2px solid var(--ink);padding-top:26px;scroll-margin-top:10px}
+  .dock{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:14px;margin:0 -28px;padding:10px 20px max(10px,env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border:0;width:calc(100% + 56px);text-align:left;line-height:1.35}
+  .dock b{font-size:19px}.dock span{font-size:15px}.dock span:last-child{margin-left:auto;text-decoration:underline}
+  #toast{bottom:84px}
 }
-.guide { font-size: 13px; color: var(--muted); }
-.guide code { font-family: var(--font-num); background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
-
-@media (max-width: 980px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  .side { position: static; max-height: none; }
-  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width:680px){
+  .wrap{padding:26px 18px 0}
+  .lede{font-size:16.5px}
+  .setup,.rev-cols,#schoolList{grid-template-columns:minmax(0,1fr)}
+  .slot{min-height:0;padding:18px}
+  .slot b{font-size:21px}
+  .rev{padding:18px}
+  .plan{margin-top:30px}
+  .tab{padding:7px 4px}.tab span{font-size:14px}
+  .subj{grid-template-columns:minmax(0,1fr);gap:8px}
+  .subj h4{padding-top:0}
+  .opts{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .opt{padding:9px 10px;gap:0 8px}
+  .types dl{grid-template-columns:1fr;gap:0}.types dt{justify-self:start}.types dd{margin-bottom:8px}
+  .dock{margin:0 -18px;width:calc(100% + 36px)}
+  .dh{padding:16px 18px 10px}.db{padding:0 18px 18px}
+  .two{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1.4fr;gap:14px}
+  .next .btn{width:100%}
 }
-@media (max-width: 720px) {
-  .sems { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .opt, .btn { transition: background-color .12s, border-color .12s; }
-}
-
-/* 대학·학과 역산 패널 및 추천 배지 */
-.rev-panel {
-  background: var(--surface); border: 1px solid var(--line);
-  border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 16px;
-  display: flex; flex-direction: column; gap: 12px;
-}
-.rev-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
-.rev-top .field { flex: 1 1 240px; }
-.rev-info {
-  background: var(--surface-2); border-radius: 10px; padding: 12px 14px;
-  display: flex; flex-direction: column; gap: 8px; font-size: 14px;
-}
-.rev-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-.rev-title { font-weight: 700; font-size: 15px; }
-.rev-badge {
-  font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--accent);
-  padding: 2px 9px; border-radius: 999px;
-}
-.rev-note { color: var(--muted); font-size: 13px; margin: 0; }
-.rev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (max-width: 720px) { .rev-grid { grid-template-columns: minmax(0, 1fr); } }
-.rev-box {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
-  display: flex; flex-direction: column; gap: 6px;
-}
-.rev-box-title { font-size: 12px; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; }
-.rev-tags { display: flex; flex-wrap: wrap; gap: 5px; }
-.rtag {
-  font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line);
-  display: inline-flex; align-items: center; gap: 4px;
-}
-.rtag.done { background: var(--good-soft); color: var(--good); border-color: transparent; font-weight: 600; }
-.rtag.avail { background: var(--warn-soft); color: var(--warn); border-color: transparent; font-weight: 500; }
-.rtag.none { background: var(--surface-2); color: var(--muted); opacity: 0.75; text-decoration: line-through; }
-.opt.rec-core { border-color: var(--good); }
-.opt.rec-sub { border-style: dashed; border-color: var(--accent); }
-.rtg { font-size: 11px; border-radius: 4px; padding: 0 5px; font-weight: 600; white-space: nowrap; }
-.rtg-core { background: var(--good-soft); color: var(--good); }
-.rtg-rec { background: var(--accent-soft); color: var(--accent); }
-
-/* 학교 선택 (구·군 필터 + 검색 + 과정 목록) */
-.school-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-.school-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; justify-content: space-between; }
-.school-top h2 { font-size: 1.05rem; }
-.school-now { color: var(--muted); font-size: 13px; margin: 0; }
-.school-now b { color: var(--fg); }
-.dist-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.dchip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: 13px; min-height: 34px; }
-.dchip.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
-.school-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 6px; max-height: 264px; overflow: auto; padding-right: 2px; }
-.school-item { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.school-item:hover { border-color: var(--accent); }
-.school-item.on { background: var(--accent-soft); border-color: var(--accent); }
-.school-item .sn { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
-.school-item .sd { font-size: 12px; color: var(--muted); }
-.school-empty { color: var(--muted); font-size: 14px; margin: 0; }
-/* 대학 선택 2단계 + 직접 확인 태그 */
-.rev-top .field { flex: 1 1 200px; }
-.rev-search { width: 100%; }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.rtag.check { background: var(--surface-2); color: var(--fg); border-style: dashed; }
-.rev-note { white-space: pre-wrap; overflow-wrap: anywhere; }
-.rev-src { color: var(--muted); font-size: 12px; margin: 0; }
-@media (max-width: 720px) {
-  .school-list { grid-template-columns: minmax(0, 1fr); max-height: 220px; }
-  .rev-top .field { flex: 1 1 100%; }
-}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <header>
     <h1>대구 고교학점제 연습</h1>
-    <p class="lede">중3 예비 고1이 고등학교 3년(6개 학기) 동안 들을 과목을 미리 골라 보는 연습장입니다. 학교마다 다른 교육과정 편성표를 그대로 넣고, 졸업 학점과 교과군별 필수 이수 학점을 바로 확인합니다.</p>
+    <p class="lede">가고 싶은 고등학교를 정하고, 3년 동안 들을 과목을 미리 골라 보세요.</p>
   </header>
 
-  <div class="notice" role="note">
-    <strong>입력한 자료.</strong> 대구 후기 고등학교 <b>71개교 · 108개 과정</b>의 2027학년도 입학생 교육과정 편제표를 넣었습니다(출처: 대구고교학점제지원센터 학교별 교육과정). 학교가 색으로 묶은 선택 영역을 한 선택군으로 읽었고, 학기별 학점은 편제표 소계와 맞춰 확인했습니다. 선택 과목 수의 세부 조건(교과별 최소·최대 과목 수 등)은 편제표 비고가 우선이고, 표의 [ ] 표시(교차이수)는 반에 따라 학기가 바뀌는 과목이라 학교 기본 배정 또는 서로 바꿔 듣는 조합으로 넣었습니다. 학교 교육과정은 변경될 수 있는 참고자료이니, 진학할 학교에 확인하세요.
+  <div class="setup">
+    <section class="slot" id="schoolSlot" aria-label="학교 선택"></section>
+    <section class="slot" id="majorSlot" aria-label="희망 학과 선택"></section>
+  </div>
+  <section class="rev" id="revInfo" aria-label="희망 학과의 권장 과목" hidden></section>
+
+  <div class="plan" id="plan">
+    <main>
+      <div class="top"><div class="tabs" id="tabs" role="tablist" aria-label="학년"></div><div class="picked" id="picked"></div></div>
+      <details class="types"><summary>일반, 진로, 융합은 무엇이 다른가요?</summary>
+        <dl><dt><span class="ty">일반</span></dt><dd>그 교과의 중요한 내용을 두루 배우는 과목</dd><dt><span class="ty ty-진로">진로</span></dt><dd>더 깊이 배우거나 진로와 이어지는 과목</dd><dt><span class="ty ty-융합">융합</span></dt><dd>여러 내용을 엮어 실생활에 적용해 보는 과목</dd></dl>
+      </details>
+      <div id="years"></div>
+    </main>
+    <aside class="side" id="side" tabindex="-1" aria-label="졸업 요건 점검"></aside>
+    <button class="dock" id="dock" type="button"></button>
   </div>
 
-  <section class="school-panel" aria-label="학교 선택">
-    <div class="school-top">
-      <h2>학교 고르기</h2>
-      <p class="school-now" id="schoolNow"></p>
-    </div>
-    <div class="dist-chips" id="distChips" role="group" aria-label="구·군 필터"></div>
-    <div class="field">
-      <label for="schoolSearch">학교명 검색</label>
-      <input type="text" id="schoolSearch" placeholder="예: 포산, 경명, IB" autocomplete="off">
-    </div>
-    <div class="school-list" id="schoolList" role="listbox" aria-label="학교 과정 목록"></div>
-  </section>
-
-  <div class="toolbar">
-    <button class="btn primary" id="btnAdd" type="button">학교 추가</button>
-    <button class="btn" id="btnSummary" type="button">내 선택 요약</button>
-    <span class="spacer"></span>
-    <button class="btn" id="btnReset" type="button">선택 초기화</button>
-    <button class="btn danger" id="btnDel" type="button" hidden>이 학교 삭제</button>
-  </div>
-
-  <section class="rev-panel" id="revPanel" aria-label="목표 대학·학과 역산">
-    <div class="rev-top">
-      <div class="field">
-        <label for="univSearch">목표 대학 검색</label>
-        <input type="text" class="rev-search" id="univSearch" placeholder="예: 경북대, 서울" autocomplete="off">
-        <select id="univSel" aria-label="목표 대학"></select>
-      </div>
-      <div class="field">
-        <label for="majorSearch">모집단위(학과) 검색</label>
-        <input type="text" class="rev-search" id="majorSearch" placeholder="예: 컴퓨터, 의예" autocomplete="off">
-        <select id="majorSel" aria-label="목표 모집단위"></select>
-      </div>
-      <button class="btn primary" id="btnAutoPick" type="button">추천 과목 자동 담기</button>
-      <button class="btn" id="btnClearRev" type="button">역산 해제</button>
-    </div>
-    <div class="rev-info" id="revInfo" hidden></div>
-  </section>
-
-  <section class="panel" id="addPanel" hidden aria-labelledby="addTitle">
-    <h2 id="addTitle">학교 편성표 붙여넣기</h2>
-    <p>학교알리미나 학교 누리집의 ‘교육과정 편제표’를 엑셀에서 아래 열 순서로 정리해 그대로 붙여넣으세요. 탭 구분(엑셀 복사)과 쉼표 구분 모두 읽습니다.</p>
-    <p class="guide">열 순서: <code>학기</code> <code>구분</code> <code>선택군</code> <code>선택수</code> <code>교과군</code> <code>과목명</code> <code>유형</code> <code>학점</code> <code>선수과목</code><br>
-      학기는 1-1 ~ 3-2. 구분은 학교가 정해 준 과목이면 ‘지정’, 학생이 고르는 과목이면 ‘선택’. 같은 학기에서 같은 선택군 이름을 쓴 과목끼리 한 묶음으로 보고 선택수만큼 고릅니다. 유형은 공통·일반·진로·융합, 선수과목은 비워도 됩니다.</p>
-    <div class="row">
-      <div class="field" style="flex:1 1 220px">
-        <label for="newName">학교 이름</label>
-        <input type="text" id="newName" placeholder="예: ○○고등학교" autocomplete="off">
-      </div>
-      <div class="field">
-        <label for="newDist">구·군</label>
-        <select id="newDist"></select>
-      </div>
-    </div>
-    <textarea id="newText" aria-label="편성표 붙여넣기" spellcheck="false" placeholder="여기에 붙여넣기"></textarea>
-    <p class="err" id="addErr" role="alert"></p>
-    <div class="row">
-      <button class="btn primary" id="btnAddOk" type="button">추가하기</button>
-      <button class="btn" id="btnTpl" type="button">예시 양식 채우기</button>
-      <button class="btn" id="btnAddClose" type="button">닫기</button>
-    </div>
-  </section>
-
-  <section class="panel" id="sumPanel" hidden aria-labelledby="sumTitle">
-    <h2 id="sumTitle">내 선택 요약</h2>
-    <p>아래 글을 복사해 메모나 상담 자료에 붙여 쓰세요.</p>
-    <textarea id="sumText" readonly aria-label="요약 글"></textarea>
-    <div class="row">
-      <button class="btn primary" id="btnCopy" type="button">복사</button>
-      <button class="btn" id="btnSumClose" type="button">닫기</button>
-    </div>
-  </section>
-
-  <div class="strip" id="strip"></div>
-
-  <div class="layout">
-    <main class="years" id="years"></main>
-    <aside class="side" id="side" aria-label="졸업 요건 점검"></aside>
-  </div>
-
-  <footer class="foot">
-    <div><b>적용 기준</b> 2022 개정 교육과정 일반고: 졸업 192학점(교과 174 + 창의적 체험활동 18), 필수이수 84학점 + 자율이수 90학점, 국어·수학·영어 합계 81학점 이내. 창의적 체험활동은 각 학교 편제표의 학기별 학점으로 계산합니다. 먼저 이수 권장 과목은 학교의 위계 기준에 따라 다를 수 있어 경고로만 표시합니다. 편제표 합계가 192학점이 아닌 학교(청구고 194학점)는 학교 자료를 그대로 따랐습니다.</div>
-    <div>학교 편제표 출처: <a href="https://www.dge.go.kr/hakjeom/ec/view/selectSchlList.do?mi=10510" target="_blank" rel="noopener">대구고교학점제지원센터 학교별 교육과정</a>(2027학년도 입학생 편제표), <a href="https://www.schoolinfo.go.kr" target="_blank" rel="noopener">학교알리미</a>의 학교별 공시, 각 학교 누리집. 학교 교육과정은 변경될 수 있는 참고자료입니다.</div>
-    <div>대학 권장과목은 <b>2028학년도 대입 기준</b>으로, 한국대학교육협의회 「2028학년도 권역별 대학별 권장과목」 자료와 연세대학교 공식 안내 등을 바탕으로 57개 대학 1,414개 모집단위를 넣었습니다. 2027학년도 고교 입학생은 2030학년도 대입이므로, 대학의 이후 발표를 다시 확인하세요.</div>
-    <div>선택 내용은 이 브라우저에만 저장됩니다.</div>
+  <footer>
+    <details><summary>학교 자료를 어떻게 넣었나요?</summary><p>대구 후기 고등학교 <b>71개교 · 108개 과정</b>의 2027학년도 입학생 교육과정 편제표를 넣었습니다(출처: 대구고교학점제지원센터 학교별 교육과정). 학교가 색으로 묶은 선택 영역을 한 선택군으로 읽었고, 학기별 학점은 편제표 소계와 맞춰 확인했습니다. 선택 과목 수의 세부 조건(교과별 최소·최대 과목 수 등)은 편제표 비고가 우선이고, 표의 [ ] 표시(교차이수)는 반에 따라 학기가 바뀌는 과목이라 학교 기본 배정 또는 서로 바꿔 듣는 조합으로 넣었습니다. 학교 교육과정은 변경될 수 있는 참고자료이니, 진학할 학교에 확인하세요.</p></details>
+    <details><summary>졸업 기준과 자료 출처</summary><p><b>적용 기준</b> 2022 개정 교육과정 일반고: 졸업 192학점(교과 174 + 창의적 체험활동 18), 필수이수 84학점 + 자율이수 90학점, 국어·수학·영어 합계 81학점 이내. 창의적 체험활동은 각 학교 편제표의 학기별 학점으로 계산합니다. 먼저 이수 권장 과목은 학교의 위계 기준에 따라 다를 수 있어 경고로만 표시합니다. 편제표 합계가 192학점이 아닌 학교(청구고 194학점)는 학교 자료를 그대로 따랐습니다.</p><p>학교 편제표 출처: <a href="https://www.dge.go.kr/hakjeom/ec/view/selectSchlList.do?mi=10510" target="_blank" rel="noopener">대구고교학점제지원센터 학교별 교육과정</a>(2027학년도 입학생 편제표), <a href="https://www.schoolinfo.go.kr" target="_blank" rel="noopener">학교알리미</a>의 학교별 공시, 각 학교 누리집. 학교 교육과정은 변경될 수 있는 참고자료입니다.</p><p>대학 권장과목은 <b>2028학년도 대입 기준</b>으로, 한국대학교육협의회 「2028학년도 권역별 대학별 권장과목」 자료와 연세대학교 공식 안내 등을 바탕으로 57개 대학 1,414개 모집단위를 넣었습니다. 2027학년도 고교 입학생은 2030학년도 대입이므로, 대학의 이후 발표를 다시 확인하세요.</p></details>
+    <p class="guide">선택 내용은 이 브라우저에만 저장됩니다.</p>
   </footer>
 </div>
+
+<dialog id="schoolDlg" aria-labelledby="schoolTitle">
+  <div class="dh"><h2 id="schoolTitle">학교 고르기</h2><button class="btn" type="button" data-close>닫기</button></div>
+  <div class="db">
+    <input type="text" id="schoolSearch" aria-label="학교 이름으로 찾기" placeholder="학교 이름으로 찾기 (예: 포산, 경명, IB)" autocomplete="off">
+    <div class="chips" id="distChips" role="group" aria-label="구·군"></div>
+    <div class="list" id="schoolList"></div>
+    <div class="row"><span class="guide">찾는 학교가 없나요?</span><button class="btn" id="btnAdd" type="button">편제표로 학교 추가</button></div>
+  </div>
+</dialog>
+
+<dialog id="majorDlg" aria-labelledby="majorTitle">
+  <div class="dh"><h2 id="majorTitle">희망 학과 고르기</h2><button class="btn" type="button" data-close>닫기</button></div>
+  <div class="db"><div class="two">
+    <div><input type="text" id="univSearch" aria-label="대학 이름으로 찾기" placeholder="대학 (예: 경북대)" autocomplete="off"><div class="list" id="univList"></div></div>
+    <div><input type="text" id="majorSearch" aria-label="학과 이름으로 찾기" placeholder="학과 (예: 컴퓨터, 의예)" autocomplete="off"><div class="list" id="majorList"></div></div>
+  </div></div>
+</dialog>
+
+<dialog id="addPanel" aria-labelledby="addTitle">
+  <div class="dh"><h2 id="addTitle">편제표로 학교 추가</h2><button class="btn" id="btnAddClose" type="button">닫기</button></div>
+  <div class="db">
+    <p>학교알리미나 학교 누리집의 ‘교육과정 편제표’를 엑셀에서 아래 열 순서로 정리해 그대로 붙여넣으세요.</p>
+    <p class="guide">열 순서: <code>학기</code> <code>구분</code> <code>선택군</code> <code>선택수</code> <code>교과군</code> <code>과목명</code> <code>유형</code> <code>학점</code> <code>선수과목</code><br>
+      학기는 1-1 ~ 3-2. 구분은 학교가 정해 준 과목이면 ‘지정’, 학생이 고르는 과목이면 ‘선택’. 같은 학기에서 같은 선택군 이름을 쓴 과목끼리 한 묶음으로 보고 선택수만큼 고릅니다. 유형은 공통·일반·진로·융합, 선수과목은 비워도 됩니다.</p>
+    <div class="pair"><div><label for="newName">학교 이름</label><input type="text" id="newName" placeholder="예: ○○고등학교" autocomplete="off"></div><div><label for="newDist">구·군</label><select id="newDist"></select></div></div>
+    <textarea id="newText" aria-label="편성표 붙여넣기" spellcheck="false" placeholder="여기에 붙여넣기"></textarea>
+    <p class="err" id="addErr" role="alert"></p>
+    <div class="row"><button class="btn primary" id="btnAddOk" type="button">추가하기</button><button class="btn" id="btnTpl" type="button">예시 양식 채우기</button></div>
+  </div>
+</dialog>
+
+<dialog id="sumPanel" aria-labelledby="sumTitle">
+  <div class="dh"><h2 id="sumTitle">내 선택 요약</h2><button class="btn" id="btnSumClose" type="button">닫기</button></div>
+  <div class="db"><p>복사해서 메모나 상담 자료에 붙여 쓰세요.</p><textarea id="sumText" readonly aria-label="요약 글"></textarea><div class="row"><button class="btn primary" id="btnCopy" type="button">복사</button></div></div>
+</dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script id="logic">
@@ -486,10 +461,10 @@ function analyze(school, picks) {
 <script>
 (function () {
   const KEY = 'daegu-course-practice-v3';
-  let state = { cur: 's00', picks: {}, custom: [], uUniv: '', uMajor: '' };
+  let state = { cur: 's00', picks: {}, custom: [], uUniv: '', uMajor: '', picked: false };
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const o = JSON.parse(raw); if (o && typeof o === 'object') state = Object.assign(state, o); }
+    if (raw) { const o = JSON.parse(raw); if (o && typeof o === 'object') state = Object.assign(state, { picked: true }, o); }
   } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
@@ -510,9 +485,20 @@ function analyze(school, picks) {
 
   let toastTimer = null;
   function toast(msg) {
-    const t = $('toast'); t.textContent = msg; t.hidden = false;
+    const t = $('toast'); (document.querySelector('dialog[open]') || document.body).appendChild(t); t.textContent = msg; t.hidden = false;
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2800);
   }
+
+  /* ---------- 화면 ---------- */
+  const openDlg = id => { const d = $(id); if (!d.open) d.showModal(); };
+  const closeDlg = id => { const d = $(id); if (d.open) d.close(); };
+  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {
+    if (e.target === d || e.target.closest('[data-close]')) d.close();
+  }));
+  let year = 0;
+  const started = () => !!state.picked;
+  const SHORT = { '생활교양': '정보·외국어·교양' };
+  const splitName = n => { const m = /^(.*?)\s*\((.+)\)$/.exec(n); return m ? [m[1], m[2]] : [n, '']; };
 
   let distFilter = '전체';
   function renderSelect() {
@@ -521,54 +507,209 @@ function analyze(school, picks) {
     if (all.some(s => s.district === '기타')) dists.push('기타');
     $('distChips').innerHTML = dists.map(d => {
       const n = d === '전체' ? all.length : all.filter(s => s.district === d).length;
-      return '<button type="button" class="dchip' + (distFilter === d ? ' on' : '') + '" data-dist="' + esc(d) + '">' + esc(d) + ' ' + n + '</button>';
+      return '<button type="button" class="dchip' + (distFilter === d ? ' on' : '') + '" aria-pressed="' + (distFilter === d) + '" data-dist="' + esc(d) + '">' + esc(d) + ' ' + n + '</button>';
     }).join('');
-    const q = ($('schoolSearch').value || '').trim();
-    const list = all.filter(s =>
-      (distFilter === '전체' || s.district === distFilter) &&
-      (!q || s.name.includes(q)));
-    $('schoolList').innerHTML = list.length ? list.map(s =>
-      '<button type="button" class="school-item' + (s.id === state.cur ? ' on' : '') + '" data-school="' + esc(s.id) + '" role="option" aria-selected="' + (s.id === state.cur) + '">' +
-      '<span class="sn">' + esc(s.name) + '</span>' +
-      '<span class="sd">' + esc(s.district) + (s.example ? '' : ' · 내가 추가한 학교') + '</span></button>'
-    ).join('') : '<p class="school-empty">조건에 맞는 학교가 없어요. 검색어나 구·군을 바꿔 보세요.</p>';
-    const sc = school();
-    $('schoolNow').innerHTML = '지금 보는 학교: <b>' + esc(sc.name) + '</b> (' + esc(sc.district) + ') · 전체 ' + all.length + '개 과정 중 ' + list.length + '개 표시';
-    $('btnDel').hidden = !!sc.example;
+    const q = ($('schoolSearch').value || '').trim().toLowerCase();
+    const list = all.filter(s => (distFilter === '전체' || s.district === distFilter) && (!q || s.name.toLowerCase().includes(q)));
+    $('schoolList').innerHTML = list.length ? list.map(s => {
+      const on = started() && s.id === state.cur, p = splitName(s.name);
+      return '<button type="button" class="item' + (on ? ' on' : '') + '"' + (on ? ' aria-current="true"' : '') + ' data-school="' + esc(s.id) + '"><span><b>' + esc(p[0]) + '</b>' + (p[1] ? '<small>' + esc(p[1]) + '</small>' : '') + '</span><small>' + esc(s.district) + (s.example ? '' : ', 내가 추가') + '</small></button>';
+    }).join('') : '<p class="empty">맞는 학교가 없어요. 검색어나 구·군을 바꿔 보세요.</p>';
     const prevDist = $('newDist').value;
     $('newDist').innerHTML = DISTRICTS.map(d => '<option>' + d + '</option>').join('') + '<option>기타</option>';
     if (prevDist) $('newDist').value = prevDist;
   }
 
   const UNIV_LIST = [...new Set(UNIV_RECORDS.map(r => r.univ))];
+  // '전 모집단위'처럼 이름만으로 알 수 없으면 단과대학을 앞에 붙입니다
+  const majorName = r => r.college && /^전 모집단위/.test(r.displayMajor) ? r.college + ' ' + r.displayMajor : r.displayMajor;
+  const NO_LIST = ['미제시', '미확인', '안내문'];
   function renderRevSelect() {
     const uq = ($('univSearch').value || '').trim();
-    const univs = UNIV_LIST.filter(u => !uq || u.includes(uq) ||
-      UNIV_RECORDS.some(r => r.univ === u && r.univFull.includes(uq)));
-    const showUnivs = state.uUniv && !univs.includes(state.uUniv) ? [state.uUniv].concat(univs) : univs;
-    $('univSel').innerHTML = '<option value="">대학을 고르세요 (' + UNIV_LIST.length + '개 대학)</option>' +
-      showUnivs.map(u => {
-        const full = (UNIV_RECORDS.find(r => r.univ === u) || {}).univFull || u;
-        const n = UNIV_RECORDS.filter(r => r.univ === u).length;
-        return '<option value="' + esc(u) + '"' + (state.uUniv === u ? ' selected' : '') + '>' + esc(full) + ' (' + n + '개 모집단위)</option>';
-      }).join('');
+    const univs = UNIV_LIST.filter(u => !uq || u.includes(uq) || UNIV_RECORDS.some(r => r.univ === u && r.univFull.includes(uq)));
+    $('univList').innerHTML = univs.length ? univs.map(u => {
+      const rs = UNIV_RECORDS.filter(r => r.univ === u);
+      return '<button type="button" class="item' + (state.uUniv === u ? ' on' : '') + '" aria-pressed="' + (state.uUniv === u) + '" data-univ="' + esc(u) + '"><b>' + esc(rs[0].univFull) + '</b><small>' + rs.length + '개</small></button>';
+    }).join('') : '<p class="empty">맞는 대학이 없어요.</p>';
     const mq = ($('majorSearch').value || '').trim();
-    const majors = state.uUniv
-      ? UNIV_RECORDS.filter(r => r.univ === state.uUniv &&
-          (!mq || r.displayMajor.includes(mq) || (r.college || '').includes(mq)))
-      : [];
-    const cur = activeMajor();
-    const showMajors = cur && state.uUniv === cur.univ && !majors.includes(cur) ? [cur].concat(majors) : majors;
-    $('majorSel').innerHTML = '<option value="">' +
-      (state.uUniv ? '모집단위를 고르세요 (' + majors.length + '개)' : '먼저 대학을 고르세요') + '</option>' +
-      showMajors.map(r => '<option value="' + esc(r.id) + '"' + (state.uMajor === r.id ? ' selected' : '') + '>' +
-        esc((r.college ? r.college + ' · ' : '') + r.displayMajor) + '</option>').join('');
-    $('majorSel').disabled = !state.uUniv;
-    const maj = activeMajor();
-    const noPick = !maj || ['미제시', '미확인', '안내문'].includes(maj.type);
-    $('btnAutoPick').disabled = noPick;
-    $('btnAutoPick').title = noPick && maj ? '이 모집단위는 자동 담기할 과목 목록이 없어요' : '';
+    const majors = state.uUniv ? UNIV_RECORDS.filter(r => r.univ === state.uUniv && (!mq || r.displayMajor.includes(mq) || (r.college || '').includes(mq))) : [];
+    $('majorSearch').disabled = !state.uUniv;
+    $('majorList').innerHTML = majors.length ? majors.map(r =>
+      '<button type="button" class="item' + (state.uMajor === r.id ? ' on' : '') + '" data-major="' + esc(r.id) + '"><span><b>' + esc(majorName(r)) + '</b>' + (r.college && majorName(r) === r.displayMajor ? '<small>' + esc(r.college) + '</small>' : '') + '</span></button>').join('')
+      : '<p class="empty">' + (state.uUniv ? '맞는 학과가 없어요.' : '먼저 대학을 고르면 학과가 나와요.') + '</p>';
   }
+
+  function renderSlots(sc) {
+    const p = splitName(sc.name), s = $('schoolSlot'), m = $('majorSlot'), maj = activeMajor();
+    s.className = 'slot' + (started() ? '' : ' need');
+    s.innerHTML = started()
+      ? '<span class="q">학교</span><b>' + esc(p[0]) + '</b><p>' + esc([p[1], sc.district].filter(Boolean).join(', ')) + '</p><div class="row"><button class="btn" type="button" data-open="schoolDlg">학교 바꾸기</button>' + (sc.example ? '' : '<button class="btn danger" id="btnDel" type="button">이 학교 삭제</button>') + '</div>'
+      : '<span class="q">먼저 할 일</span><b>어느 고등학교에 가고 싶나요?</b><p>대구 후기 고등학교 71곳, 108개 과정에서 골라요.</p><div class="row"><button class="btn big" type="button" data-open="schoolDlg">학교 고르기</button></div>';
+    m.innerHTML = maj
+      ? '<span class="q">희망 학과</span><b>' + esc(majorName(maj)) + '</b><p>' + esc(maj.univFull + (maj.college && majorName(maj) === maj.displayMajor ? ', ' + maj.college : '')) + '</p><div class="row"><button class="btn" type="button" data-open="majorDlg">학과 바꾸기</button><button class="btn" type="button" data-act="clear">지우기</button></div>'
+      : '<span class="q">희망 학과 (선택)</span><b>가고 싶은 학과가 있나요?</b><p>대학이 권장하는 과목을 표시해 줘요. 아직 없으면 건너뛰어도 괜찮아요.</p><div class="row"><button class="btn" type="button" data-open="majorDlg">학과 고르기</button></div>';
+  }
+
+  function renderRev(rev, maj) {
+    const box = $('revInfo');
+    box.hidden = !rev;
+    if (!rev) { box.innerHTML = ''; return; }
+    const tag = x => x.status === 'done' ? '<button type="button" class="rtag done" data-find="' + esc(x.matched) + '">✓ ' + esc(x.matched) + '</button>'
+      : x.status === 'avail' ? '<button type="button" class="rtag avail" data-find="' + esc(x.matched) + '">' + esc(x.matched) + '</button>'
+      : x.status === 'check' ? '<span class="rtag check">' + esc(x.name) + '</span>'
+      : '<span class="rtag">' + esc(x.name) + ' (이 학교에 없음)</span>';
+    const col = (title, res, done, avail) => res.length ? '<div><h3>' + title + (avail.length ? '<span class="num">' + avail.length + '개 중 ' + done.length + '개 담음</span>' : '') + '</h3><div class="tags">' + res.map(tag).join('') + '</div></div>' : '';
+    let body = '';
+    if (maj.type === '미제시') body = '<p class="rev-note">이 학과는 대학이 권장 과목을 정해 두지 않았어요. 진로와 적성에 맞춰 고르면 됩니다.</p>';
+    else if (maj.type === '미확인') body = '<p class="rev-note">이 대학의 권장 과목 공식 안내를 확인하지 못했어요. 권장 과목이 없다는 뜻은 아니니 대학 입학처 안내를 확인하세요.</p>';
+    else if (maj.type === '안내문') body = (maj.core || []).concat(maj.rec || []).map(t => '<p class="rev-note">' + esc(t) + '</p>').join('');
+    else {
+      const one = maj.type === '단일목록';
+      body = '<div class="rev-cols">' + col(one || !rev.recRes.length ? '대학이 제시한 과목' : '핵심 과목', rev.coreRes, rev.coreDone, rev.coreAvail) + col(one ? '대학이 제시한 과목' : '권장 과목', rev.recRes, rev.recDone, rev.recAvail) + '</div>' +
+        '<p class="key"><span>초록: 들어 있는 과목</span><span>노랑: 이 학교에서 고를 수 있는 과목 (누르면 그 자리로 가요)</span>' + (rev.checks.length ? '<span>테두리: 조건을 읽고 직접 골라야 하는 과목</span>' : '') + '</p>';
+    }
+    box.innerHTML = '<h2>' + esc(maj.univFull + ' ' + majorName(maj)) + '에서 권장하는 과목</h2>' + (maj.note ? '<p class="rev-note">' + esc(maj.note) + '</p>' : '') + body +
+      (NO_LIST.includes(maj.type) ? '' : '<div class="row"><button class="btn primary" type="button" data-act="auto">권장 과목 자동으로 담기</button></div>') +
+      '<p class="rev-note">출처: ' + esc(maj.source || '') + '. 2028학년도 대입 기준이에요. 2027학년도 입학생은 2030학년도 대입이므로 대학의 이후 발표를 다시 확인하세요.</p>';
+  }
+
+  const needOf = (b, sel) => Math.max(0, b.pick - sel.length);
+  function render(focusKey) {
+    const sc = school(), picks = picksOf(), a = analyze(sc, picks), maj = activeMajor(), rev = evalReverse(sc, a, maj);
+    renderSlots(sc);
+    renderRev(started() ? rev : null, maj);
+    $('plan').hidden = !started();
+    if (!started()) return;
+    const recOf = n => !maj || NO_LIST.includes(maj.type) ? '' : (maj.core || []).includes(n) ? '핵심' : (maj.rec || []).includes(n) ? '권장' : '';
+    const selOf = (si, bi) => (picks[si + '-' + bi] || []).filter(i => sc.sems[si].blocks[bi].opts[i]);
+    const leftIn = si => sc.sems[si].blocks.reduce((x, b, bi) => x + needOf(b, selOf(si, bi)), 0);
+
+    $('tabs').innerHTML = [0, 1, 2].map(y => {
+      const left = leftIn(y * 2) + leftIn(y * 2 + 1);
+      return '<button type="button" role="tab" class="tab' + (left ? '' : ' full') + '" aria-selected="' + (y === year) + '" aria-controls="years" data-year="' + y + '"><b>' + (y + 1) + '학년</b><span>' + (left ? left + '과목 더 고르기' : '✓ 다 골랐어요') + '</span></button>';
+    }).join('');
+
+    // 지금 학년에서 고른 과목을 학기별로 모아 보여 줍니다 (PC 화면)
+    $('picked').innerHTML = [year * 2, year * 2 + 1].map(si => {
+      const l = [];
+      sc.sems[si].blocks.forEach((b, bi) => selOf(si, bi).forEach(oi => l.push('<button type="button" data-pick="' + si + ':' + bi + ':' + oi + '" title="누르면 그 자리로 가요">' + esc(b.opts[oi].n) + '</button>')));
+      return '<div><b>' + (si % 2 + 1) + '학기</b><p>' + (l.join('') || '<span>아직 고른 과목이 없어요</span>') + '</p></div>';
+    }).join('');
+
+    let html = '';
+    [year * 2, year * 2 + 1].forEach(si => {
+      const s = sc.sems[si];
+      html += '<section class="sem" id="sem' + si + '"><div class="sem-head"><h2>' + SEM_NAMES[si] + '</h2><span class="num">교과 ' + a.totals[si] + '학점, 창의적 체험활동 ' + a.ccs[si] + '학점</span></div>';
+      if (s.fixed.length) html += '<p class="fixed"><b>모두 듣는 과목(학점)</b> ' + s.fixed.map(f => '<span>' + esc(f.n) + '(' + f.cr + ')' + (recOf(f.n) ? ' <i>' + recOf(f.n) + '</i>' : '') + '</span>').join(', ') + '</p>';
+      s.blocks.forEach((b, bi) => {
+        const sel = selOf(si, bi), cr = sel.reduce((x, i) => x + b.opts[i].cr, 0), need = needOf(b, sel);
+        const done = !need && (!b.total || cr === b.total);
+        const gs = [...new Set(b.opts.map(o => o.g))];
+        const title = b.label.replace(/\s*\(\d+과목\)$/, '');
+        html += '<div class="block' + (done ? ' done' : '') + '" id="b' + si + '-' + bi + '" role="group" aria-label="' + esc(b.label) + '"><div class="block-head"><h3>' + esc(title) + '</h3><span class="left num">' + b.pick + '과목 중 ' + sel.length + '과목 골랐어요' + (b.total ? ' (' + cr + '/' + b.total + '학점)' : '') + '</span></div>';
+        gs.forEach(g => {
+          html += '<div class="subj' + (gs.length > 1 ? '' : ' solo') + '">' + (gs.length > 1 ? '<h4>' + esc(SHORT[g] || g) + '</h4>' : '') + '<div class="opts">';
+          b.opts.forEach((o, oi) => {
+            if (o.g !== g) return;
+            const st = optState(a, si, bi, oi), dis = !st.sel && !!st.elsewhere, key = si + ':' + bi + ':' + oi, rc = recOf(o.n);
+            const pw = a.prereq.find(p => p.n === o.n && p.sem === si && p.bi === bi);
+            let sub = '';
+            if (st.sel && pw) sub = '<small class="warnline">먼저 ‘' + esc(pw.pre) + '’을(를) 듣기를 권장해요</small>';
+            else if (dis) sub = '<small>이미 ' + SEM_NAMES[st.elsewhere.sem] + '에 들어 있어요</small>';
+            else if (o.pre && o.pre.length) sub = '<small>먼저 들으면 좋은 과목: ' + o.pre.map(esc).join(', ') + '</small>';
+            html += '<label class="opt' + (st.sel ? ' on' : '') + (dis ? ' dis' : '') + '"><input type="checkbox" data-opt="' + key + '"' + (st.sel ? ' checked' : '') + (dis ? ' disabled' : '') + '><span class="nm">' + esc(o.n) + '</span><small class="meta"><span class="ty ty-' + esc(o.t) + '">' + esc(o.t) + '</span> ' + o.cr + '학점' + (rc ? ' <span class="want">★<span class="u"> 대학</span> ' + rc + '</span>' : '') + '</small>' + sub + '</label>';
+          });
+          html += '</div></div>';
+        });
+        html += '</div>';
+      });
+      if (!s.fixed.length && !s.blocks.length) html += '<p class="empty">이 학기에 등록된 과목이 없어요.</p>';
+      html += '</section>';
+    });
+    html += '<div class="next">' + (year < 2 ? '<button class="btn primary big" type="button" data-year="' + (year + 1) + '">' + (year + 2) + '학년 과목 고르기</button>' : '<button class="btn primary big" type="button" data-act="sum">내 선택 요약 보기</button>') + '</div>';
+    $('years').innerHTML = html;
+
+    /* 점검판 */
+    const total = a.sub + a.cc, kmeCap = Math.max(GOAL.kme, schoolBounds(sc).minKme), remain = a.incomplete.reduce((x, i) => x + i.need - i.have, 0);
+    const meter = (v, max, cls) => '<div class="meter ' + cls + '"><i style="width:' + Math.max(0, Math.min(100, v / max * 100)) + '%"></i></div>';
+    // 고르지 않은 선택군은 아래에서 누를 수 있는 목록으로 따로 보여 주므로 글 목록에서는 뺍니다
+    const other = a.issues.slice(Math.min(8, a.incomplete.length) + (a.incomplete.length > 8 ? 1 : 0)).filter(i => i.lv !== 'ok');
+    let side = '<section><h2>졸업 학점</h2><div class="total num">' + total + ' <small>/ ' + GOAL.total + '학점</small></div>' + meter(total, GOAL.total, total >= GOAL.total ? 'ok' : '') +
+      '<div class="fact num"><span>교과</span><b>' + a.sub + ' / ' + GOAL.sub + '</b></div><div class="fact num"><span>창의적 체험활동</span><b>' + a.cc + '</b></div>' +
+      '<div class="fact num"><span>자율이수 (필수를 넘긴 학점)</span><b>' + a.free + ' / ' + GOAL.free + '</b></div>' +
+      '<div class="fact num' + (a.kme > kmeCap ? ' over' : '') + '"><span>국어·수학·영어</span><b>' + a.kme + ' / ' + GOAL.kme + ' 이내</b></div></section>';
+    side += '<section><h2>' + (a.incomplete.length ? '아직 고를 과목 ' + remain + '개' : other.length ? '확인할 곳' : '점검 결과') + '</h2>';
+    if (!a.incomplete.length && !other.length) side += '<p class="passed">모든 점검을 통과했어요!</p>';
+    else side += '<ul class="todo">' + other.map(i => {
+        const si = SEM_NAMES.findIndex(n => i.text.includes(n));
+        return '<li>' + (si >= 0 ? '<button type="button" class="' + i.lv + '" data-sem="' + si + '">' + esc(i.text) + '</button>' : '<div class="' + i.lv + '">' + esc(i.text) + '</div>') + '</li>';
+      }).join('') + a.incomplete.map(x => '<li><button type="button" data-goto="' + x.si + '-' + x.bi + '"><b>' + esc(x.label.replace(/\s*\(\d+과목\)$/, '')) + '</b><span>' + SEM_NAMES[x.si] + ', ' + (x.need - x.have) + '과목 더</span></button></li>').join('') + '</ul>';
+    side += '</section><section><h2>교과별 필수 학점</h2><div class="groups">' + GROUPS.map(g => {
+      const cur = a.groupCr[g.k], eff = Math.min(g.req, schoolBounds(sc).max[g.k]), ok = cur >= eff;
+      return '<div class="g"><span>' + esc(g.label || g.k) + (eff < g.req ? ' (학교 최대 ' + eff + ')' : '') + '</span><span class="num' + (ok ? ' ok' : '') + '">' + (ok ? '✓ ' : '') + cur + ' / ' + g.req + '</span>' + meter(cur, g.req, ok ? 'ok' : '') + '</div>';
+    }).join('') + '</div><p class="tip">필수 합계 ' + GOAL.req + '학점. 특수목적고는 기준이 달라요.</p></section>';
+    const mine = a.taken.filter(t => t.src === 'pick');
+    side += '<section>' + (mine.length ? '<details' + (mineOpen ? ' open' : '') + ' id="mineBox"><summary>내가 고른 과목 ' + mine.length + '개</summary><div class="mine">' + SEM_NAMES.map((nm, si) => {
+      const l = mine.filter(t => t.sem === si);
+      return l.length ? '<div><span class="num">' + nm.replace('학년 ', '-').replace('학기', '') + '</span><span>' + l.map(t => esc(t.n)).join(', ') + '</span></div>' : '';
+    }).join('') + '</div></details>' : '') + '<div class="row" style="margin-top:8px"><button class="btn primary" id="btnSummary" type="button">내 선택 요약</button><button class="btn" id="btnReset" type="button">선택 초기화</button></div></section>';
+    const top = $('side').scrollTop; $('side').innerHTML = side; $('side').scrollTop = top;
+    $('dock').innerHTML = '<b class="num">' + total + ' / ' + GOAL.total + '학점</b><span>' + (remain ? remain + '과목 더 고르기' : '다 골랐어요') + '</span><span>점검 보기</span>';
+
+    if (focusKey) {
+      const el = document.querySelector('[data-opt="' + focusKey + '"]');
+      if (el) el.focus({ preventScroll: true });
+    }
+  }
+  let mineOpen = false;
+  $('side').addEventListener('toggle', e => { if (e.target.id === 'mineBox') mineOpen = e.target.open; }, true);
+
+  function jump(si, find) {
+    year = Math.floor(si / 2); render();
+    const el = find(); if (!el) return;
+    el.scrollIntoView({ block: el.classList.contains('opt') ? 'center' : 'start' });
+    el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1900);
+    const f = el.querySelector('input:not(:disabled)'); if (f) f.focus({ preventScroll: true });
+  }
+  function findCourse(name) {
+    const sc = school(), picks = picksOf(); let hit = null;
+    sc.sems.forEach((s, si) => s.blocks.forEach((b, bi) => b.opts.forEach((o, oi) => {
+      if (o.n !== name) return;
+      const on = (picks[si + '-' + bi] || []).includes(oi);
+      if (!hit || (on && !hit.on)) hit = { si, key: si + ':' + bi + ':' + oi, on };
+    })));
+    if (hit) { jump(hit.si, () => document.querySelector('[data-opt="' + hit.key + '"]').closest('.opt')); return; }
+    const si = sc.sems.findIndex(s => s.fixed.some(f => f.n === name));
+    if (si >= 0) { jump(si, () => $('sem' + si)); toast('‘' + name + '’은(는) 학교가 정해 둔 과목이라 모두 들어요.'); }
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    const d = b.dataset;
+    if (d.open) { openDlg(d.open); const on = $(d.open).querySelector('.item.on'); if (on) on.scrollIntoView({ block: 'center' }); }
+    else if (d.year) { year = Number(d.year); render(); const t = $('plan'); if (t.getBoundingClientRect().top < 0 || b.closest('.next')) t.scrollIntoView({ block: 'start' }); const tb = document.querySelector('.tab[aria-selected=true]'); if (tb) tb.focus({ preventScroll: true }); }
+    else if (d.goto) jump(Number(d.goto.split('-')[0]), () => $('b' + d.goto));
+    else if (d.sem) jump(Number(d.sem), () => $('sem' + d.sem));
+    else if (d.find) findCourse(d.find);
+    else if (d.pick) jump(Number(d.pick.split(':')[0]), () => document.querySelector('[data-opt="' + d.pick + '"]').closest('.opt'));
+    else if (d.act === 'auto') autoPickForMajor();
+    else if (d.act === 'clear') { state.uUniv = ''; state.uMajor = ''; $('univSearch').value = ''; $('majorSearch').value = ''; save(); renderRevSelect(); render(); toast('희망 학과를 지웠어요. 고른 과목은 그대로예요.'); }
+    else if (d.act === 'sum' || b.id === 'btnSummary') { $('sumText').value = summaryText(); openDlg('sumPanel'); $('sumText').scrollTop = 0; }
+    else if (b.id === 'btnReset') twice(b, '한 번 더 누르면 초기화', () => { state.picks[state.cur] = {}; save(); render(); toast('선택을 모두 지웠어요.'); });
+    else if (b.id === 'btnDel') twice(b, '한 번 더 누르면 삭제', () => {
+      state.custom = state.custom.filter(s => s.id !== state.cur); delete state.picks[state.cur];
+      state.cur = 's00'; state.picked = false; save(); renderSelect(); render(); toast('학교를 삭제했어요.');
+    });
+  });
+  // 지우는 단추는 두 번 눌러 확인
+  function twice(btn, ask, run) {
+    if (btn.dataset.armed) { run(); return; }
+    const was = btn.textContent;
+    btn.dataset.armed = '1'; btn.textContent = ask; btn.classList.add('danger');
+    setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = was; if (btn.id === 'btnReset') btn.classList.remove('danger'); } }, 3500);
+  }
+  $('dock').addEventListener('click', () => { $('side').scrollIntoView({ block: 'start' }); $('side').focus({ preventScroll: true }); });
 
   /* 현재 학교에 개설된 과목 집합과 현재 이수(지정+선택) 과목 비교.
      교과단위 표현(국어, 과학 등)과 선택 표현(화학 또는 생명과학, [.. 중 3과목])은
@@ -603,7 +744,7 @@ function analyze(school, picks) {
 
   function autoPickForMajor() {
     const maj = activeMajor();
-    if (!maj) { toast('먼저 목표 대학과 학과를 선택해 주세요.'); return; }
+    if (!maj) { toast('먼저 희망 학과를 골라 주세요.'); return; }
     const sc = school();
     const picks = picksOf();
     const a = analyze(sc, picks);
@@ -657,170 +798,6 @@ function analyze(school, picks) {
     return { sel, elsewhere };
   }
 
-  function render(focusKey) {
-    const sc = school(), picks = picksOf();
-    const a = analyze(sc, picks);
-    const maj = activeMajor();
-    const rev = evalReverse(sc, a, maj);
-
-    // 역산 안내 박스 렌더
-    const revInfo = $('revInfo');
-    if (rev) {
-      revInfo.hidden = false;
-      const renderTag = item => {
-        if (item.status === 'done') return '<span class="rtag done" title="이수 완료/선택됨">✓ ' + esc(item.matched) + '</span>';
-        if (item.status === 'avail') return '<span class="rtag avail" title="이 학교에서 선택 가능">○ ' + esc(item.matched) + '</span>';
-        if (item.status === 'check') return '<span class="rtag check" title="교과단위·선택 표현이라 직접 확인이 필요해요">? ' + esc(item.name) + '</span>';
-        return '<span class="rtag none" title="이 학교 편제표에 미개설">' + esc(item.name) + ' (미개설)</span>';
-      };
-      const box = (title, res, done, avail) => res.length
-        ? '<div class="rev-box"><div class="rev-box-title"><span>' + esc(title) + '</span>' +
-          (avail.length ? '<span class="num">' + done.length + ' / ' + avail.length + '개 (개설 기준)</span>' : '') +
-          '</div><div class="rev-tags">' + res.map(renderTag).join('') + '</div></div>'
-        : '';
-      let body = '';
-      if (maj.type === '미제시') {
-        body = '<p class="rev-note"><b>권장 이수과목 미제시</b> — 이 모집단위는 대학이 권장 이수과목을 제시하지 않았어요. 진로와 적성에 맞춰 과목을 고르면 됩니다.</p>';
-      } else if (maj.type === '미확인') {
-        body = '<p class="rev-note"><b>공식 안내 확인되지 않음</b> — 이 대학의 모집단위별 권장과목 공식 안내를 확인하지 못했어요. 미제시로 확정된 것은 아니니 대학 입학처 안내를 확인하세요.</p>';
-      } else if (maj.type === '안내문') {
-        body = (maj.core || []).concat(maj.rec || []).map(t => '<p class="rev-note">' + esc(t) + '</p>').join('');
-      } else {
-        const coreTitle = maj.type === '단일목록' ? '제시 과목 (핵심·권장 구분 없음)'
-          : (rev.recRes.length ? '핵심과목' : '제시 과목');
-        const recTitle = maj.type === '단일목록' ? '제시 과목 (핵심·권장 구분 없음)' : '권장과목';
-        body = '<div class="rev-grid">' +
-          box(coreTitle, rev.coreRes, rev.coreDone, rev.coreAvail) +
-          box(recTitle, rev.recRes, rev.recDone, rev.recAvail) +
-          '</div>';
-        if (rev.checks.length) {
-          body += '<p class="rev-note">? 표시는 교과단위·선택 표현이라 자동 담기 대상이 아니에요. 위 조건을 보고 직접 골라 주세요.</p>';
-        }
-      }
-      revInfo.innerHTML =
-        '<div class="rev-head"><span class="rev-title">' + esc(maj.univFull + ' · ' + (maj.college ? maj.college + ' · ' : '') + maj.displayMajor) + '</span><span class="rev-badge">' + esc(maj.type) + '</span></div>' +
-        (maj.note ? '<p class="rev-note">' + esc(maj.note) + '</p>' : '') +
-        body +
-        '<p class="rev-src">출처: ' + esc(maj.source || '') + ' · 2028학년도 대입 기준 (2027 입학생은 2030 대입이라 이후 발표 재확인 필요)</p>';
-    } else {
-      revInfo.hidden = true;
-      revInfo.innerHTML = '';
-    }
-
-    // 상단 요약 줄
-    const total = a.sub + a.cc;
-    $('strip').innerHTML =
-      '<div class="stat"><div class="k">교과 학점</div><div class="v num">' + a.sub + ' <small>/ ' + GOAL.sub + '</small></div></div>' +
-      '<div class="stat"><div class="k">창체 포함 합계</div><div class="v num">' + total + ' <small>/ ' + GOAL.total + '</small></div></div>' +
-      '<div class="stat ' + (a.kme > GOAL.kme ? 'bad' : '') + '"><div class="k">국·수·영 합계 (81 이내)</div><div class="v num">' + a.kme + ' <small>/ ' + GOAL.kme + '</small></div></div>' +
-      '<div class="stat ' + (a.issues[0].lv === 'ok' ? 'good' : (a.issues.some(i => i.lv === 'bad') ? 'bad' : '')) + '"><div class="k">점검할 곳</div><div class="v num">' + (a.issues[0].lv === 'ok' ? '0' : a.issues.length) + ' <small>건</small></div></div>';
-
-    // 추천 과목 판별 헬퍼
-    const getRecBadge = name => {
-      if (!maj) return null;
-      if ((maj.core || []).includes(name)) return 'core';
-      if ((maj.rec || []).includes(name)) return 'rec';
-      return null;
-    };
-
-    // 학기 카드
-    let html = '';
-    [0, 2, 4].forEach((y, yi) => {
-      const ysum = a.totals[y] + a.totals[y + 1];
-      html += '<section><div class="year-head"><h2>' + (yi + 1) + '학년</h2><span class="num">교과 ' + ysum + ' + 창체 ' + (a.ccs[y] + a.ccs[y + 1]) + ' = ' + (ysum + a.ccs[y] + a.ccs[y + 1]) + '학점</span></div><div class="sems">';
-      [y, y + 1].forEach(si => {
-        const s = sc.sems[si];
-        html += '<article class="sem"><div class="sem-head"><h3>' + SEM_NAMES[si].replace(/^\d학년 /, '') + '</h3><span class="pill">교과 ' + a.totals[si] + ' + 창체 ' + a.ccs[si] + '</span></div>';
-        if (s.fixed.length) {
-          html += '<div><div class="label-s">학교 지정</div><div class="chips">' + s.fixed.map(f => {
-            const rb = getRecBadge(f.n);
-            const mark = rb === 'core' ? ' ★' : (rb === 'rec' ? ' ☆' : '');
-            return '<span class="chip">' + esc(f.n) + mark + ' <b>' + f.cr + '</b></span>';
-          }).join('') + '</div></div>';
-        }
-        s.blocks.forEach((b, bi) => {
-          const sel = (picks[si + '-' + bi] || []).filter(i => b.opts[i]);
-          const selCr = sel.reduce((x, i) => x + b.opts[i].cr, 0);
-          const done = sel.length >= b.pick && (!b.total || selCr === b.total);
-          const mixed = new Set(b.opts.map(o => o.g)).size > 1;
-          html += '<div class="block ' + (done ? 'done' : '') + '" role="group" aria-label="' + esc(b.label) + '"><div class="block-head"><strong>' + esc(b.label) + '</strong><span class="status">' + sel.length + '/' + b.pick + (b.total ? ' · ' + selCr + '/' + b.total + '학점' : '') + '</span></div>';
-          b.opts.forEach((o, oi) => {
-            const st = optState(a, si, bi, oi);
-            const dis = !st.sel && !!st.elsewhere;
-            const key = si + ':' + bi + ':' + oi;
-            const pw = a.prereq.find(p => p.n === o.n && p.sem === si && p.bi === bi);
-            const rb = getRecBadge(o.n);
-            let sub = '';
-            if (st.sel && pw) sub = '<span class="sub warnline">먼저 ‘' + esc(pw.pre) + '’을(를) 듣기를 권장해요</span>';
-            else if (dis) sub = '<span class="sub">이미 ' + SEM_NAMES[st.elsewhere.sem] + '에 들어 있어요</span>';
-            else {
-              const bits = [];
-              if (mixed) bits.push(esc(o.g === '생활교양' ? '기술·가정/정보/외국어/교양' : o.g));
-              if (o.pre && o.pre.length) bits.push('먼저 이수 권장: ' + o.pre.map(esc).join(', '));
-              if (bits.length) sub = '<span class="sub">' + bits.join(' · ') + '</span>';
-            }
-            const rTagHtml = rb === 'core' ? ' <span class="rtg rtg-core">핵심</span>' : (rb === 'rec' ? ' <span class="rtg rtg-rec">권장</span>' : '');
-            html += '<label class="opt ' + (st.sel ? 'on' : '') + (dis ? ' dis' : '') + (rb === 'core' ? ' rec-core' : (rb === 'rec' ? ' rec-sub' : '')) + '"><input type="checkbox" data-opt="' + key + '"' + (st.sel ? ' checked' : '') + (dis ? ' disabled' : '') + '>' +
-              '<span class="nm">' + esc(o.n) + rTagHtml + '</span><span class="tg tg-' + esc(o.t) + '">' + esc(o.t) + '</span><span class="cr">' + o.cr + '</span>' + sub + '</label>';
-          });
-          html += '</div>';
-        });
-        if (!s.fixed.length && !s.blocks.length) html += '<p class="guide">이 학기에 등록된 과목이 없어요.</p>';
-        html += '</article>';
-      });
-      html += '</div></section>';
-    });
-    $('years').innerHTML = html;
-
-    // 점검판
-    let side = '';
-    if (rev) {
-      const useCore = rev.coreAvail.length > 0;
-      const done = useCore ? rev.coreDone : rev.recDone;
-      const avail = useCore ? rev.coreAvail : rev.recAvail;
-      if (avail.length) {
-        const pct = Math.round(done.length / avail.length * 100);
-        const missing = avail.filter(x => x.status === 'avail').map(x => x.matched);
-        side += '<section class="panel"><h2>대학·학과 역산 점검</h2>' +
-          '<div class="grow"><span class="gn">' + esc(maj.univ) + ' ' + (useCore ? '핵심과목' : '제시 과목') + ' 충족</span><span class="num">' + done.length + ' / ' + avail.length + ' (' + pct + '%)</span>' +
-          '<div class="meter ' + (pct === 100 ? 'ok' : '') + '"><i style="width:' + pct + '%"></i></div></div>' +
-          '<p>' + (missing.length ? '아직 담지 않은 과목: <b>' + esc(missing.join(', ')) + '</b>' : '이 학교에 개설된 제시 과목을 모두 담았어요!') + '</p>' +
-          (rev.checks.length ? '<p>직접 확인할 조건 ' + rev.checks.length + '건이 있어요. 위 역산 패널의 ? 표시를 보세요.</p>' : '') +
-          '</section>';
-      } else {
-        side += '<section class="panel"><h2>대학·학과 역산 점검</h2><p>' +
-          esc(maj.univFull + ' ' + maj.displayMajor) + ' — ' +
-          (maj.type === '미제시' ? '권장 이수과목 미제시 모집단위예요.'
-            : maj.type === '미확인' ? '공식 안내가 확인되지 않은 대학이에요.'
-            : '자동으로 점검할 과목 목록이 없어요. 역산 패널의 안내를 확인하세요.') +
-          '</p></section>';
-      }
-    }
-    side += '<section class="panel"><h2>졸업 학점</h2>' +
-      '<div class="grow"><span class="gn">합계 (교과 ' + a.sub + ' + 창체 ' + a.cc + ')</span><span class="num">' + total + ' / ' + GOAL.total + '</span>' +
-      '<div class="meter ' + (total >= GOAL.total ? 'ok' : '') + '"><i style="width:' + Math.min(100, total / GOAL.total * 100) + '%"></i></div></div>' +
-      '<div class="grow"><span class="gn">자율이수 학점 (필수 초과분)</span><span class="num">' + a.free + ' / ' + GOAL.free + '</span>' +
-      '<div class="meter ' + (a.free >= GOAL.free ? 'ok' : '') + '"><i style="width:' + Math.max(0, Math.min(100, a.free / GOAL.free * 100)) + '%"></i></div></div>' +
-      '<div class="grow"><span class="gn">국어·수학·영어 합계</span><span class="num">' + a.kme + ' / ' + GOAL.kme + ' 이내</span>' +
-      '<div class="meter ' + (a.kme > GOAL.kme ? 'over' : '') + '"><i style="width:' + Math.min(100, a.kme / GOAL.kme * 100) + '%"></i></div></div></section>';
-    side += '<section class="panel"><h2>교과군별 필수 이수</h2>' + GROUPS.map(g => {
-      const cur = a.groupCr[g.k]; const eff = Math.min(g.req, schoolBounds(sc).max[g.k]);
-      return '<div class="grow"><span class="gn">' + esc(g.label || g.k) + (eff < g.req ? ' (학교 최대 ' + eff + ')' : '') + '</span><span class="num">' + cur + ' / ' + g.req + (cur >= eff ? ' ✓' : '') + '</span><div class="meter ' + (cur >= eff ? 'ok' : '') + '"><i style="width:' + Math.min(100, cur / g.req * 100) + '%"></i></div></div>';
-    }).join('') + '<p>필수 합계 ' + GOAL.req + '학점. 특수목적고는 기준이 달라요.</p></section>';
-    side += '<section class="panel"><h2>점검 결과</h2><ul class="issues">' + a.issues.map(i => '<li class="' + i.lv + '">' + esc(i.text) + '</li>').join('') + '</ul></section>';
-    const mine = a.taken.filter(t => t.src === 'pick');
-    side += '<section class="panel"><h2>내가 고른 과목</h2>' + (mine.length ? '<div class="mine">' + SEM_NAMES.map((nm, si) => {
-      const l = mine.filter(t => t.sem === si);
-      return l.length ? '<div><span class="g">' + nm.replace('학년 ', '-').replace('학기', '') + '</span><span>' + l.map(t => esc(t.n)).join(', ') + '</span></div>' : '';
-    }).join('') + '</div>' : '<p>아직 고른 과목이 없어요. 왼쪽에서 선택해 보세요.</p>') + '</section>';
-    $('side').innerHTML = side;
-
-    if (focusKey) {
-      const el = document.querySelector('[data-opt="' + focusKey + '"]');
-      if (el) el.focus({ preventScroll: true });
-    }
-  }
-
   function toggle(si, bi, oi) {
     const b = school().sems[si].blocks[bi];
     const key = si + '-' + bi;
@@ -843,65 +820,31 @@ function analyze(school, picks) {
   });
 
   $('distChips').addEventListener('click', e => {
-    const b = e.target.closest ? e.target.closest('[data-dist]') : null;
-    if (!b) return;
-    distFilter = b.getAttribute('data-dist');
-    renderSelect();
+    const b = e.target.closest('[data-dist]'); if (!b) return;
+    distFilter = b.getAttribute('data-dist'); renderSelect();
+    const on = $('distChips').querySelector('.on'); if (on) on.focus();
   });
   $('schoolSearch').addEventListener('input', renderSelect);
   $('schoolList').addEventListener('click', e => {
-    const b = e.target.closest ? e.target.closest('[data-school]') : null;
-    if (!b) return;
-    state.cur = b.getAttribute('data-school');
-    save(); renderSelect(); render();
+    const b = e.target.closest('[data-school]'); if (!b) return;
+    state.cur = b.getAttribute('data-school'); state.picked = true; year = 0;
+    save(); renderSelect(); render(); closeDlg('schoolDlg');
   });
-
   $('univSearch').addEventListener('input', renderRevSelect);
   $('majorSearch').addEventListener('input', renderRevSelect);
-  $('univSel').addEventListener('change', e => {
-    state.uUniv = e.target.value;
-    const cur = activeMajor();
-    if (!cur || cur.univ !== state.uUniv) state.uMajor = '';
-    save(); renderRevSelect(); render();
+  $('univList').addEventListener('click', e => {
+    const b = e.target.closest('[data-univ]'); if (!b) return;
+    state.uUniv = b.getAttribute('data-univ');
+    const cur = activeMajor(); if (!cur || cur.univ !== state.uUniv) state.uMajor = '';
+    const top = $('univList').scrollTop;
+    save(); renderRevSelect(); render(); $('univList').scrollTop = top; $('majorList').scrollTop = 0;
+    if (window.matchMedia('(pointer:fine)').matches) $('majorSearch').focus();
   });
-  $('majorSel').addEventListener('change', e => {
-    state.uMajor = e.target.value;
-    const m = activeMajor();
-    if (m) state.uUniv = m.univ;
-    save(); renderRevSelect(); render();
-  });
-
-  $('btnAutoPick').addEventListener('click', autoPickForMajor);
-  $('btnClearRev').addEventListener('click', () => {
-    state.uUniv = ''; state.uMajor = ''; $('univSearch').value = ''; $('majorSearch').value = ''; save(); renderRevSelect(); render(); toast('대학·학과 역산 표시를 해제했어요.');
-  });
-
-  // 초기화 (두 번 눌러 확인)
-  let resetArmed = false, resetTimer = null;
-  $('btnReset').addEventListener('click', () => {
-    const btn = $('btnReset');
-    if (!resetArmed) {
-      resetArmed = true; btn.textContent = '한 번 더 누르면 초기화'; btn.classList.add('danger');
-      resetTimer = setTimeout(() => { resetArmed = false; btn.textContent = '선택 초기화'; btn.classList.remove('danger'); }, 3500);
-      return;
-    }
-    clearTimeout(resetTimer); resetArmed = false; btn.textContent = '선택 초기화'; btn.classList.remove('danger');
-    state.picks[state.cur] = {}; save(); render(); toast('선택을 모두 지웠어요.');
-  });
-
-  // 학교 삭제 (두 번 눌러 확인)
-  let delArmed = false, delTimer = null;
-  $('btnDel').addEventListener('click', () => {
-    const btn = $('btnDel');
-    if (!delArmed) {
-      delArmed = true; btn.textContent = '한 번 더 누르면 삭제';
-      delTimer = setTimeout(() => { delArmed = false; btn.textContent = '이 학교 삭제'; }, 3500);
-      return;
-    }
-    clearTimeout(delTimer); delArmed = false; btn.textContent = '이 학교 삭제';
-    state.custom = state.custom.filter(s => s.id !== state.cur);
-    delete state.picks[state.cur];
-    state.cur = 's00'; save(); renderSelect(); render(); toast('학교를 삭제했어요.');
+  $('majorList').addEventListener('click', e => {
+    const b = e.target.closest('[data-major]'); if (!b) return;
+    state.uMajor = b.getAttribute('data-major');
+    save(); renderRevSelect(); render(); closeDlg('majorDlg');
+    if (!started()) toast('이제 학교를 고르면 권장 과목을 표시해 드려요.');
   });
 
   // 학교 추가
@@ -914,8 +857,8 @@ function analyze(school, picks) {
     ['2-1', '선택', '수학 선택', '1', '수학', '확률과 통계', '일반', '4', ''],
     ['3-1', '선택', '수학 선택', '1', '수학', '미적분Ⅱ', '진로', '4', '미적분Ⅰ']
   ].map(r => r.join('\t')).join('\n');
-  $('btnAdd').addEventListener('click', () => { $('addPanel').hidden = !$('addPanel').hidden; if (!$('addPanel').hidden) $('newName').focus(); });
-  $('btnAddClose').addEventListener('click', () => { $('addPanel').hidden = true; });
+  $('btnAdd').addEventListener('click', () => { closeDlg('schoolDlg'); openDlg('addPanel'); $('newName').focus(); });
+  $('btnAddClose').addEventListener('click', () => { closeDlg('addPanel'); });
   $('btnTpl').addEventListener('click', () => { $('newText').value = TPL; $('addErr').textContent = ''; });
   $('btnAddOk').addEventListener('click', () => {
     const name = $('newName').value.trim();
@@ -924,8 +867,8 @@ function analyze(school, picks) {
     if (r.errors.length) { $('addErr').textContent = r.errors.slice(0, 8).join('\n') + (r.errors.length > 8 ? '\n외 ' + (r.errors.length - 8) + '건' : ''); return; }
     const id = 'c' + Date.now();
     state.custom.push({ id, example: false, district: $('newDist').value, name, sems: r.sems });
-    state.cur = id; save();
-    $('addPanel').hidden = true; $('addErr').textContent = ''; $('newText').value = ''; $('newName').value = '';
+    state.cur = id; state.picked = true; year = 0; save();
+    closeDlg('addPanel'); $('addErr').textContent = ''; $('newText').value = ''; $('newName').value = '';
     renderSelect(); render(); toast('‘' + name + '’ 편성표를 추가했어요.');
   });
 
@@ -934,7 +877,7 @@ function analyze(school, picks) {
     const sc = school(), a = analyze(sc, picksOf());
     const maj = activeMajor();
     const lines = [sc.name + ' · 3년 과목 선택 계획', '교과 ' + a.sub + '학점 + 창체 ' + a.cc + ' = ' + (a.sub + a.cc) + '학점 / ' + GOAL.total + '학점'];
-    if (maj) lines.push('목표 대학·학과(역산): ' + maj.univFull + ' ' + (maj.college ? maj.college + ' · ' : '') + maj.displayMajor + ' [' + maj.type + ', 2028학년도 대입 기준]');
+    if (maj) lines.push('희망 학과: ' + maj.univFull + ' ' + (maj.college ? maj.college + ' · ' : '') + maj.displayMajor + ' [' + maj.type + ', 2028학년도 대입 기준]');
     lines.push('(2027학년도 입학생 편제표 기준, 학교 사정에 따라 바뀔 수 있음)');
     SEM_NAMES.forEach((nm, si) => {
       lines.push('', nm + ' (교과 ' + a.totals[si] + '학점)');
@@ -946,18 +889,14 @@ function analyze(school, picks) {
     if (maj) {
       const rev = evalReverse(sc, a, maj);
       const st = x => x.name + ':' + ({ done: '이수', avail: '미선택', none: '미개설', check: '직접 확인' }[x.status]);
-      if (rev.coreRes.length) lines.push('', '대학·학과 역산 점검: 핵심/제시 ' + rev.coreDone.length + '/' + rev.coreAvail.length + '개 충족 (' + rev.coreRes.map(st).join(', ') + ')');
+      if (rev.coreRes.length) lines.push('', '희망 학과 권장 과목 점검: 핵심/제시 ' + rev.coreDone.length + '/' + rev.coreAvail.length + '개 충족 (' + rev.coreRes.map(st).join(', ') + ')');
       if (rev.recRes.length) lines.push('권장 ' + rev.recDone.length + '/' + rev.recAvail.length + '개 충족 (' + rev.recRes.map(st).join(', ') + ')');
       if (maj.note) lines.push('조건: ' + maj.note);
     }
     lines.push('', '점검: ' + a.issues.map(i => i.text).join(' / '));
     return lines.join('\n');
   }
-  $('btnSummary').addEventListener('click', () => {
-    $('sumText').value = summaryText(); $('sumPanel').hidden = false;
-    $('sumPanel').scrollIntoView({ block: 'nearest' });
-  });
-  $('btnSumClose').addEventListener('click', () => { $('sumPanel').hidden = true; });
+  $('btnSumClose').addEventListener('click', () => { closeDlg('sumPanel'); });
   $('btnCopy').addEventListener('click', () => {
     const ta = $('sumText');
     const fallback = () => { ta.focus(); ta.select(); toast('글이 선택됐어요. 길게 눌러 복사해 주세요.'); };
@@ -971,5 +910,5 @@ function analyze(school, picks) {
   render();
 })();
 </script>
-
-</body></html>
+</body>
+</html>
